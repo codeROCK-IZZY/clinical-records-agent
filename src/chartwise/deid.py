@@ -48,6 +48,7 @@ class Masker:
         first, last = parts[0], parts[-1]
         self._names = sorted({name, f"{last}, {first}", f"{last.upper()}, {first.upper()}", last, first}, key=len, reverse=True)
         self._parts = [x for x in {first, last} if len(x) >= 5]
+        self._joined = [first + last, last + first]  # OCR ran the words together ("RosaObi"), at any length
         self._dobs = dob_forms(patient["dob"]) if patient.get("dob") else []
         self._mrn = patient.get("mrn")
 
@@ -65,7 +66,7 @@ class Masker:
         for n in self._names:
             t = re.sub(rf"(?<![A-Za-z]){re.escape(n)}(?![A-Za-z])", "[PATIENT]", t, flags=re.IGNORECASE)
         # OCR sometimes runs words together ("KimberlyMensah"): longer name parts are masked inside words too
-        for n in self._parts:
+        for n in [*self._joined, *self._parts]:
             t = re.sub(re.escape(n), "[PATIENT]", t, flags=re.IGNORECASE)
         return t
 

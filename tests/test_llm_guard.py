@@ -22,7 +22,7 @@ def ask_with(store, raman, replies):
 def test_good_rewording_is_used(store, raman):
     base = Nora(store).ask(raman, "What allergies does James Esposito have?")
     reply = base.answer.replace("is allergic to:", "has these recorded allergies:")
-    r, seen = ask_with(store, raman, [reply])
+    r, _ = ask_with(store, raman, [reply])
     assert r.mode == "llm:fake:test" and r.answer == reply and r.verified
 
 

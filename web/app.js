@@ -27,7 +27,11 @@ async function api(path, opts = {}) {
 }
 const fmtDate = (iso) => { if (!iso) return "unknown date"; const d = new Date(iso + "T00:00:00"); return isNaN(d) ? iso : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); };
 const age = (dob) => { if (!dob) return ""; const d = new Date(dob), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
-const kindName = (k) => (k || "document").replace(/_/g, " ");
+const KIND = { fhir_bundle: "pharmacy list (FHIR)", progress_note: "progress note", lab_report: "lab report", discharge_summary: "discharge summary",
+  referral_letter: "referral letter", radiology_report: "radiology report", prescription: "prescription" };
+const kindName = (k) => KIND[k] || (k || "document").replace(/_/g, " ");
+const LAB = { egfr: "eGFR", "hemoglobin a1c": "HbA1c", tsh: "TSH", inr: "INR", alt: "ALT", wbc: "WBC", "ldl cholesterol": "LDL cholesterol" };
+const labName = (n) => LAB[n] || n.charAt(0).toUpperCase() + n.slice(1);
 const first = (name) => (name || "").split(" ")[0];
 function toast(text) { const t = h("div", { class: "toast", role: "status" }, text); document.body.append(t); setTimeout(() => t.remove(), 3200); }
 
@@ -178,7 +182,7 @@ function overview(body) {
   const labs = Object.entries(r.labs);
   if (labs.length) body.append(h("section", { class: "block" }, h("h2", {}, "Latest results"),
     h("table", { class: "grid" }, h("thead", {}, h("tr", {}, h("th", {}, "Test"), h("th", {}, "Latest"), h("th", {}, "Date"), h("th", {}, "Range"), h("th", {}, "Trend"))),
-      h("tbody", {}, labs.map(([name, l]) => h("tr", {}, h("td", {}, name), h("td", { class: "num" }, `${l.latest.value} ${l.latest.unit}`, l.latest.flag ? h("span", { class: l.latest.flag === "H" ? "flag-h" : "flag-l" }, ` ${l.latest.flag}`) : null),
+      h("tbody", {}, labs.map(([name, l]) => h("tr", {}, h("td", {}, labName(name)), h("td", { class: "num" }, `${l.latest.value} ${l.latest.unit}`, l.latest.flag ? h("span", { class: l.latest.flag === "H" ? "flag-h" : "flag-l" }, ` ${l.latest.flag}`) : null),
         h("td", { class: "num" }, fmtDate(l.latest.date)), h("td", { class: "muted" }, l.range), h("td", {}, sparkCell(name, l))))))));
   if (r.admissions.length) body.append(h("section", { class: "block" }, h("h2", {}, "Admissions"),
     h("ul", {}, r.admissions.map((a) => h("li", {}, `${a.reason}, admitted ${fmtDate(a.admitted)} `, srcBtn({ doc_id: a.doc_id }, "discharge summary"))))));

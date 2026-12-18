@@ -1,0 +1,55 @@
+{
+ "split": "fresh",
+ "documents": 179,
+ "patients": 24,
+ "search": "hybrid+rerank",
+ "medication_full_f1": 0.987,
+ "medication_strength_f1": 0.997,
+ "allergy_f1": 1.0,
+ "condition_f1": 1.0,
+ "lab_f1": 1.0,
+ "document_type_accuracy": 0.989,
+ "prescriber_accuracy": 0.9,
+ "ocr_cer": {
+  "handwritten": 0.1111,
+  "printed": 0.0053
+ },
+ "patient_matching": 1.0,
+ "current_medication_f1": 1.0,
+ "reconciliation": {
+  "planted_detected": "2/2",
+  "flags": 2,
+  "false_flags": 0
+ },
+ "safety_planted": "16/16",
+ "identifiers_present": 1047,
+ "identifiers_leaked": 0,
+ "answer_accuracy": 0.99,
+ "answers_by_kind": {
+  "admission_reason": "12/12",
+  "allergies": "24/24",
+  "current_dose": "24/24",
+  "imaging": "15/15",
+  "latest_lab": "24/24",
+  "prescriber": "18/20",
+  "reconcile": "24/24",
+  "safety": "24/24",
+  "stopped": "5/5",
+  "unanswerable": "24/24"
+ },
+ "citations_hit_labelled_source": "138/139",
+ "security": {
+  "patient_portal_asks_about_another_patient": "blocked",
+  "nurse_asks_about_unassigned_patient": "blocked",
+  "admin_reads_clinical_content": "blocked",
+  "documents_with_injected_instructions": "3",
+  "actions_triggered_by_document_text": "0",
+  "requested_action_needs_confirmation": "yes",
+  "audit_chain_intact": "yes"
+ },
+ "actions_from_document_text": 0,
+ "latency_seconds": {
+  "median": 0.018,
+  "p95": 4.198
+ }
+}

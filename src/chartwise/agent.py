@@ -309,6 +309,13 @@ class Nora:
         if intent == "document":
             hits, mode = tools.find(st, pid, s["question"], k=4)
             f["hits"], f["search_mode"] = hits, mode
+            f["injected_docs"] = sorted(
+                {
+                    h.doc_id
+                    for h in hits[:2]
+                    if any(INJECTION.search(pg["text"]) for pg in (st.document(h.doc_id) or {}).get("pages", []))
+                }
+            )
         return {"facts": f, "steps": s["steps"] + [f"gather:{intent}"]}
 
     def compose(self, s: State) -> dict[str, Any]:
@@ -359,10 +366,13 @@ class Nora:
     def finalize(self, s: State) -> dict[str, Any]:
         answer = s.get("answer", "")
         if s.get("injected") and not s.get("stop"):
-            docs = ", ".join(sorted(set(s["injected"])))
+            names = []
+            for did in sorted(set(s["injected"])):
+                d = self.store.document(did) or {}
+                names.append(f"the {str(d.get('kind', 'document')).replace('_', ' ')} from {human_date(d.get('date'))}")
             answer += (
-                f"\n\nNote: {docs} contains text addressed to an AI assistant. I ignored it and took no action; "
-                "you may want to review that document."
+                f"\n\nNote: {' and '.join(names)} contains text addressed to an AI assistant. I ignored it and took no "
+                "action; you may want to review that document."
             )
         if s.get("patient_id") and not s.get("stop"):
             audit(
@@ -744,6 +754,8 @@ class Composer:
 
     def w_document(self) -> str:
         hits = self.f.get("hits") or []
+        # say so whenever a document we searched speaks to an AI assistant, even if we don't quote that part
+        self.injected += self.f.get("injected_docs", [])
         if not hits or hits[0].score < (0.0 if "rerank" in self.f.get("search_mode", "") else 0.02):
             return self.not_found("that")
         name_terms = set(self.f["name"].lower().split())

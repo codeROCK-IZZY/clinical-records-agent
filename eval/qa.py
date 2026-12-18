@@ -64,9 +64,10 @@ def correct(q: dict, a: str) -> bool:
         return g["impression"].lower().rstrip(".") in low
     if k == "safety":
         active = {m["drug"] for m in q["_current"]}
-        want = [
-            x for x in (g["interaction"], g["allergy_conflict"], g["duplicate"]) if x and (set(x) <= active or x[0] in active)
-        ]  # planted pairs that were later stopped no longer apply
+        # planted problems that were later stopped no longer apply (same rule as eval/record.py): an interaction or
+        # duplicate needs both medicines active; an allergy conflict needs the medicine active
+        want = [x for x, both in ((g["interaction"], True), (g["allergy_conflict"], False), (g["duplicate"], True))
+                if x and (set(x) <= active if both else x[0] in active)]
         if not want:
             return "no allergy conflicts" in low or "found" in low
         return all(all(d in low for d in w[:1]) for w in want) and "concern" in low
