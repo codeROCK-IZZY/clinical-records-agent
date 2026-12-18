@@ -1,0 +1,24 @@
+OAKRIDGE FAMILY MEDICINE
+NAME: KENSINGTON, AMY   MRN#22788019   D.O.B. 03/28/1966   SEX: F
+ADDR: 3282 Quarry Stone Ln, Glenmoor, PA 19990   TEL: 919-555-0169
+DOS: 07/04/2024   ATTENDING: Dr. Kofi Asante
+
+S: Pt here for f/u osteoarthritis of knee, gastroesophageal reflux disease, generalized anxiety disorder, chronic kidney disease stage 3.
+O: BP 132/80, HR 59, Wt 189 lbs
+Allergies: shellfish (anaphylaxis), peanuts (anaphylaxis)
+Current meds:
+- IBUPROFEN 600mg: 1 tab PO TID
+- PROTONIX (pantoprazole) 40mg: 1 tab PO QD
+- SERTRALINE 100 MG: 1 tab PO QD
+- Lipitor 40mg: 1 tab PO QHS
+- Zocor 20 MG: 1 tab PO QHS
+A/P:
+  #1 osteoarthritis of knee
+  #2 gastroesophageal reflux disease
+  #3 generalized anxiety disorder
+  #4 chronic kidney disease stage 3
+  Initiated IBUPROFEN 600 mg
+  Initiated PANTOPRAZOLE 40 mg
+  Initiated SERTRALINE 100 mg
+  Initiated ATORVASTATIN 40 mg
+  Initiated SIMVASTATIN 20 mg

@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: HALDANE, TIMOTHY   MRN#32007572   D.O.B. 11/02/1970   SEX: M
+ADDR: 6560 Willowmere St, Ashford, NC 27990   TEL: 571-555-0181
+
+EXAM: Renal ultrasound
+DATE: 06/26/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: Mildly echogenic kidneys consistent with chronic medical renal disease. No hydronephrosis.
+
+Read by: Dr. Omar Haddad

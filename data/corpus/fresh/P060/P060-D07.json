@@ -1,0 +1,166 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-02-11T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p060",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "24428265"
+          }
+        ],
+        "name": [
+          {
+            "family": "Kensington",
+            "given": [
+              "Amanda"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1986-04-06",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "301-555-0188"
+          }
+        ],
+        "address": [
+          {
+            "text": "652 Cedar Brook Ln, Ashford, NC 27990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "aspirin 81 mg"
+        },
+        "subject": {
+          "reference": "Patient/p060"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-11"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "levothyroxine 75 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p060"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-11"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ibuprofen 600 mg"
+        },
+        "subject": {
+          "reference": "Patient/p060"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-11"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "rosuvastatin 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/p060"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-11"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms5",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "simvastatin 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p060"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-11"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms6",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "tramadol 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/p060"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-11"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "codeine"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "nausea and vomiting"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p060"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

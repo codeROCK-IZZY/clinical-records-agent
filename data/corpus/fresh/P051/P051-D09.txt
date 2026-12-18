@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: ESPOSITO, JENNIFER   MRN#30993349   D.O.B. 06/11/1978   SEX: F
+ADDR: 498 Quarry Stone Ln, Glenmoor, PA 19990   TEL: 571-555-0193
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 11/23/2024
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Priya Raman

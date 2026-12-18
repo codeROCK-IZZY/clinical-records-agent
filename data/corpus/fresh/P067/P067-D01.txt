@@ -1,0 +1,20 @@
+OAKRIDGE FAMILY MEDICINE
+NAME: ABERNATHY, CAROL   MRN#52741938   D.O.B. 01/04/1945   SEX: F
+ADDR: 6850 Maple Hollow Rd, Riverton, VA 22195   TEL: 571-555-0171
+DOS: 05/08/2024   ATTENDING: Dr. Joanna Kerr
+
+S: Pt here for f/u low back pain, atrial fibrillation.
+O: BP 137/80, HR 58, Wt 238 lbs
+Allergies: NKDA
+Current meds:
+- Advil 400mg: 1 tab PO Q6H PRN
+- ELIQUIS (apixaban) 5 MG: 1 tab PO BID
+- ROSUVASTATIN 10mg: 1 tab PO QD
+- Zocor 20 MG: 1 tab PO QHS
+A/P:
+  #1 low back pain
+  #2 atrial fibrillation
+  Initiated IBUPROFEN 400 mg
+  Initiated APIXABAN 5 mg
+  Initiated ROSUVASTATIN 10 mg
+  Initiated SIMVASTATIN 20 mg

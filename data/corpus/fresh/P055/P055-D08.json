@@ -1,0 +1,98 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-03-15T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p055",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "61944423"
+          }
+        ],
+        "name": [
+          {
+            "family": "Kowalczyk",
+            "given": [
+              "Deborah"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1949-03-18",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "703-555-0195"
+          }
+        ],
+        "address": [
+          {
+            "text": "8657 Old Mill Ct, Ashford, NC 27990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "aspirin 325 mg"
+        },
+        "subject": {
+          "reference": "Patient/p055"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-03-15"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ciprofloxacin 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p055"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-03-15"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "aspirin"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "wheezing"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p055"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

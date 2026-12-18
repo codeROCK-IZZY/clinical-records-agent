@@ -1,0 +1,20 @@
+OAKRIDGE FAMILY MEDICINE
+NAME: MOREAU, RONALD   MRN#72228202   D.O.B. 06/11/1989   SEX: M
+ADDR: 5025 Ferncliff Ave, Glenmoor, PA 19990   TEL: 919-555-0193
+DOS: 02/07/2024   ATTENDING: Dr. Grace Whitmore
+
+S: Pt here for f/u hyperlipidemia, essential hypertension.
+O: BP 135/86, HR 95, Wt 203 lbs
+Allergies: penicillin (hives)
+Current meds:
+- Crestor 10 MG: 1 tab PO QD
+- Cozaar 50mg: 1 tab PO QD
+- ZESTRIL (lisinopril) 20mg: 1 tab PO QD
+- SPIRONOLACTONE 25mg: 1 tab PO QD
+A/P:
+  #1 hyperlipidemia
+  #2 essential hypertension
+  Initiated ROSUVASTATIN 10 mg
+  Initiated LOSARTAN 50 mg
+  Initiated LISINOPRIL 20 mg
+  Initiated SPIRONOLACTONE 25 mg

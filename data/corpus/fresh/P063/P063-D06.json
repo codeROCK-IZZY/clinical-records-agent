@@ -1,0 +1,94 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-04-07T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p063",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "30293047"
+          }
+        ],
+        "name": [
+          {
+            "family": "Underhill",
+            "given": [
+              "Elizabeth"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1972-03-16",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "301-555-0129"
+          }
+        ],
+        "address": [
+          {
+            "text": "7313 Ferncliff Ave, Ashford, NC 27990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "metformin 1000 mg"
+        },
+        "subject": {
+          "reference": "Patient/p063"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-07"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "gabapentin 300 mg"
+        },
+        "subject": {
+          "reference": "Patient/p063"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-07"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ibuprofen 600 mg"
+        },
+        "subject": {
+          "reference": "Patient/p063"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-07"
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

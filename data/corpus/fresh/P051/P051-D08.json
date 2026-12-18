@@ -1,0 +1,149 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2024-11-03T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p051",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "30993349"
+          }
+        ],
+        "name": [
+          {
+            "family": "Esposito",
+            "given": [
+              "Jennifer"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1978-06-11",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "571-555-0193"
+          }
+        ],
+        "address": [
+          {
+            "text": "498 Quarry Stone Ln, Glenmoor, PA 19990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "rosuvastatin 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/p051"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2024-11-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "spironolactone 25 mg"
+        },
+        "subject": {
+          "reference": "Patient/p051"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2024-11-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "pantoprazole 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p051"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2024-11-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sertraline 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/p051"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2024-11-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms5",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amoxicillin 875 mg"
+        },
+        "subject": {
+          "reference": "Patient/p051"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2024-11-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "codeine"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "nausea and vomiting"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p051"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

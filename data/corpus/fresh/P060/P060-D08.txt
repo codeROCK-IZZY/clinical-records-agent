@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: KENSINGTON, AMANDA   MRN#24428265   D.O.B. 04/06/1986   SEX: F
+ADDR: 652 Cedar Brook Ln, Ashford, NC 27990   TEL: 301-555-0188
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 02/26/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: No acute cardiopulmonary process.
+
+Read by: Dr. Samuel Achebe

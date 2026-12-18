@@ -5,7 +5,9 @@ numbers start with 9 (never issued), e-mails use example.org. Nothing is derived
 
 Two splits with different document layouts and wording:
   dev  (P001-P024, layout family A): used while building and tuning the extractors and the agent.
-  test (P025-P048, layout family B): generated and committed before any extractor existed; never tuned on.
+  test (P025-P048, layout family B): generated and committed before any extractor existed; its first run is kept
+        as eval/reports/extraction-test-first-run.json, and fixes made after it are listed in docs/known-limitations.md.
+  fresh (P049-P072, layout family B): generated after those fixes and not looked at until the final report.
 
 Usage: python data/generate.py            (writes data/corpus/{dev,test}/ and their labels.json)
 """
@@ -781,3 +783,5 @@ class Builder:
 if __name__ == "__main__":
     Builder("dev", "A", range(1, 25), seed=20261218).run()
     Builder("test", "B", range(25, 49), seed=99173).run()
+    # Sealed set, generated after the first test run exposed fixes: the numbers reported in the README come from here.
+    Builder("fresh", "B", range(49, 73), seed=4417).run()

@@ -334,9 +334,10 @@ def conditions(kind: str, text: str, page_no: int) -> list[Fact]:
             continue
         problem_context = bool(re.match(r"^\s*(?:-|#\d|\s+#\d|principal dx|admitted with|s:|pt here|.*presents for)", ln,
                                         re.IGNORECASE)) or kind in ("referral_letter",)
+        med_line = bool(_DRUG_RX.search(ln) or STRENGTH.search(ln))
         for m in _COND_RX.finditer(ln):
             alias = m.group(1).lower()
-            if alias in _SHORT and not problem_context:
+            if alias in _SHORT and (not problem_context or med_line):  # "1 cap PO" is a capsule, not pneumonia
                 continue
             c = _CONDS[alias]
             if c.name in seen:
@@ -423,9 +424,15 @@ def other_facts(kind: str, text: str, page_no: int) -> list[Fact]:
             out.append(Fact("imaging", {"exam": e.group(1).strip(), "impression": i.group(1).strip()}, page_no, i.start(),
                             i.end(), i.group(0).strip()))
     if kind == "prescription":
-        m = re.search(r"(Dr\.?\s*[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)", text)
+        m = re.search(r"(Dr\.?\s*[A-Z][a-z]+(?:\s*[A-Z][a-z]+)+)", text)
         if m:
-            add("prescriber", {"role": "prescriber", "name": _title_name(m.group(1))}, m)
+            add("prescriber", {"role": "prescriber",
+                               "name": _title_name(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m.group(1)))}, m)
+        # an Rx line with no medicine we can read must go to a person, never be guessed
+        for rm in re.finditer(r"^\s*Rx\b[ \t]*([^\n]*)", text, re.M):
+            if not _DRUG_RX.search(rm.group(1)) and not _fuzzy_drugs(rm.group(1)):
+                out.append(Fact("needs_review", {"reason": "medication line could not be read", "text": rm.group(1).strip()},
+                                page_no, rm.start(), rm.end(), rm.group(0).strip()))
     if kind == "progress_note":
         m = re.search(r"(?:Provider:|ATTENDING:)\s*(Dr\.\s*[A-Za-z .'\-]+?)(?:\n|$)", text)
         if m:

@@ -1,0 +1,136 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2024-11-30T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p054",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "46871432"
+          }
+        ],
+        "name": [
+          {
+            "family": "Mensah",
+            "given": [
+              "Justin"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1990-10-17",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "703-555-0175"
+          }
+        ],
+        "address": [
+          {
+            "text": "5536 Quarry Stone Ln, Riverton, VA 22195"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "gabapentin 300 mg"
+        },
+        "subject": {
+          "reference": "Patient/p054"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-30"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "clopidogrel 75 mg"
+        },
+        "subject": {
+          "reference": "Patient/p054"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-30"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sulfamethoxazole-trimethoprim 800-160 mg"
+        },
+        "subject": {
+          "reference": "Patient/p054"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-30"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "sulfa"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "rash"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p054"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al2",
+        "code": {
+          "text": "codeine"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "nausea and vomiting"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p054"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

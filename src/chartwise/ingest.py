@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import re
 import json
 import os
 import zipfile
@@ -241,4 +242,7 @@ def normalise_ocr(text: str) -> str:
     import unicodedata
 
     folded = unicodedata.normalize("NFKD", text.translate(_LOOKALIKE))
-    return "".join(ch for ch in folded if not unicodedata.combining(ch))
+    text = "".join(ch for ch in folded if not unicodedata.combining(ch))
+    # letter O read inside a dose ("2OMG", "1O0 mg") is a zero
+    return re.sub(r"(?<=\d)[Oo](?=[\dOo]*\s*(?:mg|mcg|MG|MCG)\b)|(?<=\d)[Oo](?=[Oo]*(?:MG|MCG|mg|mcg))",
+                  "0", text)

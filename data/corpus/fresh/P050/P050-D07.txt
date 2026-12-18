@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: OBI, ROSA   MRN#49837232   D.O.B. 08/17/1950   SEX: F
+ADDR: 3169 Harbor View Way, Millbrook, MD 20990   TEL: 703-555-0165
+
+EXAM: Right knee X-ray, 3 views
+DATE: 04/13/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: Moderate medial joint space narrowing consistent with osteoarthritis.
+
+Read by: Dr. Grace Whitmore

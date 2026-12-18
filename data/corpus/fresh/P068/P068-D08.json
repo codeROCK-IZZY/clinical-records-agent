@@ -1,0 +1,94 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-12-24T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p068",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "40205097"
+          }
+        ],
+        "name": [
+          {
+            "family": "Blackwood",
+            "given": [
+              "Chukwuma"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1970-07-18",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "215-555-0175"
+          }
+        ],
+        "address": [
+          {
+            "text": "7951 Maple Hollow Rd, Brookhaven, VA 22190"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "omeprazole 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p068"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-12-24"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "levothyroxine 100 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p068"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-12-24"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "azithromycin 250 mg"
+        },
+        "subject": {
+          "reference": "Patient/p068"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-12-24"
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

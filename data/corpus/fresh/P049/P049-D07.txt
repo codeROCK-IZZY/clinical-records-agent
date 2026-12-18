@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: CASTELLANO, BETTY   MRN#90868940   D.O.B. 09/20/1983   SEX: F
+ADDR: 7158 Harbor View Way, Brookhaven, VA 22190   TEL: 703-555-0144
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 12/02/2024
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: No acute cardiopulmonary process.
+
+Read by: Dr. Joanna Kerr

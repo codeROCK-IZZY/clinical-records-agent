@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: UNDERHILL, ELIZABETH   MRN#30293047   D.O.B. 03/16/1972   SEX: F
+ADDR: 7313 Ferncliff Ave, Ashford, NC 27990   TEL: 301-555-0129
+
+EXAM: Renal ultrasound
+DATE: 05/06/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: Mildly echogenic kidneys consistent with chronic medical renal disease. No hydronephrosis.
+
+Read by: Dr. Priya Raman

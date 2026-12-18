@@ -1,0 +1,128 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-04-10T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p067",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "52741938"
+          }
+        ],
+        "name": [
+          {
+            "family": "Abernathy",
+            "given": [
+              "Carol"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1945-01-04",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "571-555-0171"
+          }
+        ],
+        "address": [
+          {
+            "text": "6850 Maple Hollow Rd, Riverton, VA 22195"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ibuprofen 400 mg"
+        },
+        "subject": {
+          "reference": "Patient/p067"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "apixaban 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p067"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "rosuvastatin 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/p067"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "simvastatin 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p067"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms5",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ciprofloxacin 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p067"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-10"
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

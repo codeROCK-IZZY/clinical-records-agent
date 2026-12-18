@@ -1,0 +1,149 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2024-10-21T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p056",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "72228202"
+          }
+        ],
+        "name": [
+          {
+            "family": "Moreau",
+            "given": [
+              "Ronald"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1989-06-11",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "919-555-0193"
+          }
+        ],
+        "address": [
+          {
+            "text": "5025 Ferncliff Ave, Glenmoor, PA 19990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "rosuvastatin 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/p056"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-10-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "losartan 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/p056"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-10-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "lisinopril 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p056"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-10-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "spironolactone 25 mg"
+        },
+        "subject": {
+          "reference": "Patient/p056"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-10-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms5",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amoxicillin 250 mg"
+        },
+        "subject": {
+          "reference": "Patient/p056"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-10-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "penicillin"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "hives"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p056"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

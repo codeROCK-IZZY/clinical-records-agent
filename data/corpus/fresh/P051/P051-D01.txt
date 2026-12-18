@@ -1,0 +1,24 @@
+NORTHGATE PRIMARY CARE
+NAME: ESPOSITO, JENNIFER   MRN#30993349   D.O.B. 06/11/1978   SEX: F
+ADDR: 498 Quarry Stone Ln, Glenmoor, PA 19990   TEL: 571-555-0193
+DOS: 01/22/2024   ATTENDING: Dr. Kofi Asante
+
+S: Pt here for f/u hyperlipidemia, heart failure, gastroesophageal reflux disease, chronic kidney disease stage 3.
+O: BP 119/79, HR 83, Wt 153 lbs
+Allergies: codeine (nausea and vomiting)
+Current meds:
+- CRESTOR (rosuvastatin) 10mg: 1 tab PO QD
+- Aldactone 25mg: 1 tab PO QD
+- Protonix 40mg: 1 tab PO QD
+- SERTRALINE 50 MG: 1 tab PO QD
+- ULTRAM (tramadol) 50mg: 1 tab PO Q6H PRN
+A/P:
+  #1 hyperlipidemia
+  #2 heart failure
+  #3 gastroesophageal reflux disease
+  #4 chronic kidney disease stage 3
+  Initiated ROSUVASTATIN 10 mg
+  Initiated SPIRONOLACTONE 25 mg
+  Initiated PANTOPRAZOLE 40 mg
+  Initiated SERTRALINE 50 mg
+  Initiated TRAMADOL 50 mg

@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: OBI, GARY   MRN#13676480   D.O.B. 07/01/1951   SEX: M
+ADDR: 3668 Chestnut Bend Rd, Brookhaven, VA 22190   TEL: 301-555-0188
+
+EXAM: Renal ultrasound
+DATE: 05/24/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: Mildly echogenic kidneys consistent with chronic medical renal disease. No hydronephrosis.
+
+Read by: Dr. Grace Whitmore

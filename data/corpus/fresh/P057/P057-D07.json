@@ -1,0 +1,77 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2024-11-11T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p057",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "28095048"
+          }
+        ],
+        "name": [
+          {
+            "family": "Calloway",
+            "given": [
+              "Scott"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1969-07-10",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "215-555-0186"
+          }
+        ],
+        "address": [
+          {
+            "text": "1437 Old Mill Ct, Glenmoor, PA 19990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "gabapentin 100 mg"
+        },
+        "subject": {
+          "reference": "Patient/p057"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-11"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amoxicillin 875 mg"
+        },
+        "subject": {
+          "reference": "Patient/p057"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-11"
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

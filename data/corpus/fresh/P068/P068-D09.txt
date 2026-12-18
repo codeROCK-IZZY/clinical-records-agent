@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: BLACKWOOD, CHUKWUMA   MRN#40205097   D.O.B. 07/18/1970   SEX: M
+ADDR: 7951 Maple Hollow Rd, Brookhaven, VA 22190   TEL: 215-555-0175
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 01/17/2026
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Samuel Achebe

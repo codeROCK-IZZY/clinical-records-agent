@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: ABERNATHY, CAROL   MRN#52741938   D.O.B. 01/04/1945   SEX: F
+ADDR: 6850 Maple Hollow Rd, Riverton, VA 22195   TEL: 571-555-0171
+
+EXAM: Renal ultrasound
+DATE: 05/10/2025
+INDICATION: urinary tract infection
+
+FINDINGS: See impression.
+
+IMPRESSION: Mildly echogenic kidneys consistent with chronic medical renal disease. No hydronephrosis.
+
+Read by: Dr. Joanna Kerr

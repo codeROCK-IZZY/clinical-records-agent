@@ -1,0 +1,16 @@
+OAKRIDGE FAMILY MEDICINE
+NAME: BLACKWOOD, SUSAN   MRN#68730053   D.O.B. 01/19/1977   SEX: F
+ADDR: 6502 Ferncliff Ave, Brookhaven, VA 22190   TEL: 919-555-0143
+DOS: 03/07/2024   ATTENDING: Dr. Omar Haddad
+
+S: Pt here for f/u hyperlipidemia, chronic obstructive pulmonary disease.
+O: BP 154/95, HR 82, Wt 213 lbs
+Allergies: peanuts (anaphylaxis)
+Current meds:
+- Crestor 10mg: 1 tab PO QD
+- Advair 250-50 MCG: 1 puff INH BID
+A/P:
+  #1 hyperlipidemia
+  #2 chronic obstructive pulmonary disease
+  Initiated ROSUVASTATIN 10 mg
+  Initiated FLUTICASONE-SALMETEROL 250-50 mcg

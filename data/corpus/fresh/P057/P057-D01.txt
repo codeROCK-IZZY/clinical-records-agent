@@ -1,0 +1,16 @@
+NORTHGATE PRIMARY CARE
+NAME: CALLOWAY, SCOTT   MRN#28095048   D.O.B. 07/10/1969   SEX: M
+ADDR: 1437 Old Mill Ct, Glenmoor, PA 19990   TEL: 215-555-0186
+DOS: 02/18/2024   ATTENDING: Dr. Helena Voss
+
+S: Pt here for f/u low back pain, atrial fibrillation.
+O: BP 156/96, HR 59, Wt 237 lbs
+Allergies: NKDA
+Current meds:
+- NEURONTIN (gabapentin) 300 MG: 1 cap PO QHS
+- Coumadin 5 MG: 1 tab PO QD
+A/P:
+  #1 low back pain
+  #2 atrial fibrillation
+  Initiated GABAPENTIN 300 mg
+  Initiated WARFARIN 5 mg

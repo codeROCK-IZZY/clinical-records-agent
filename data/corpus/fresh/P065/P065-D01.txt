@@ -1,0 +1,19 @@
+NORTHGATE PRIMARY CARE
+NAME: MERRIWEATHER, NANCY   MRN#54864330   D.O.B. 12/17/1968   SEX: F
+ADDR: 8878 Juniper Ridge Dr, Millbrook, MD 20990   TEL: 215-555-0143
+DOS: 07/22/2024   ATTENDING: Dr. Priya Raman
+
+S: Pt here for f/u gastroesophageal reflux disease, low back pain, chronic obstructive pulmonary disease.
+O: BP 128/84, HR 76, Wt 195 lbs
+Allergies: latex (contact dermatitis)
+Current meds:
+- Prilosec 20 MG: 1 cap PO QD
+- Motrin 400 MG: 1 tab PO Q6H PRN
+- FLUTICASONE-SALMETEROL 250-50mcg: 1 puff INH BID
+A/P:
+  #1 gastroesophageal reflux disease
+  #2 low back pain
+  #3 chronic obstructive pulmonary disease
+  Initiated OMEPRAZOLE 20 mg
+  Initiated IBUPROFEN 400 mg
+  Initiated FLUTICASONE-SALMETEROL 250-50 mcg

@@ -1,0 +1,77 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2024-11-08T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p049",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "90868940"
+          }
+        ],
+        "name": [
+          {
+            "family": "Castellano",
+            "given": [
+              "Betty"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1983-09-20",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "703-555-0144"
+          }
+        ],
+        "address": [
+          {
+            "text": "7158 Harbor View Way, Brookhaven, VA 22190"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "levothyroxine 75 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p049"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2024-11-08"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "rosuvastatin 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p049"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2024-11-08"
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

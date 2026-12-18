@@ -1,0 +1,20 @@
+OAKRIDGE FAMILY MEDICINE
+NAME: WHITFIELD, AMANDA   MRN#44841083   D.O.B. 07/10/1983   SEX: F
+ADDR: 4443 Old Mill Ct, Riverton, VA 22195   TEL: 919-555-0188
+DOS: 07/21/2024   ATTENDING: Dr. Omar Haddad
+
+S: Pt here for f/u hyperlipidemia, osteoarthritis of knee, type 2 diabetes mellitus, chronic kidney disease stage 3.
+O: BP 153/83, HR 92, Wt 147 lbs
+Allergies: penicillin (hives)
+Current meds:
+- ROSUVASTATIN 10mg: 1 tab PO QD
+- IBUPROFEN 600mg: 1 tab PO TID
+- METFORMIN 500mg: 1 tab PO BID
+A/P:
+  #1 hyperlipidemia
+  #2 osteoarthritis of knee
+  #3 type 2 diabetes mellitus
+  #4 chronic kidney disease stage 3
+  Initiated ROSUVASTATIN 10 mg
+  Initiated IBUPROFEN 600 mg
+  Initiated METFORMIN 500 mg

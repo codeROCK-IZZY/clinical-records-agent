@@ -1,0 +1,21 @@
+NORTHGATE PRIMARY CARE
+NAME: KOWALCZYK, GARY   MRN#85756382   D.O.B. 03/07/1953   SEX: M
+ADDR: 8439 Quarry Stone Ln, Glenmoor, PA 19990   TEL: 301-555-0117
+DOS: 10/09/2024   ATTENDING: Dr. Kofi Asante
+
+S: Pt here for f/u asthma, essential hypertension, chronic kidney disease stage 3.
+O: BP 133/75, HR 60, Wt 143 lbs
+Allergies: codeine (nausea and vomiting)
+Current meds:
+- PROAIR (albuterol) 90mcg/actuation: 2 puffs INH Q4-6H PRN
+- Zestril 10mg: 1 tab PO QD
+- APIXABAN 5 MG: 1 tab PO BID
+- NAPROXEN 500mg: 1 tab PO BID
+A/P:
+  #1 asthma
+  #2 essential hypertension
+  #3 chronic kidney disease stage 3
+  Initiated ALBUTEROL 90 mcg/actuation
+  Initiated LISINOPRIL 10 mg
+  Initiated APIXABAN 5 mg
+  Initiated NAPROXEN 500 mg

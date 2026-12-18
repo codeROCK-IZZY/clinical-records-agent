@@ -1,0 +1,23 @@
+OAKRIDGE FAMILY MEDICINE
+NAME: ESPOSITO, DOROTHY   MRN#93422803   D.O.B. 10/08/1952   SEX: F
+ADDR: 2735 Cedar Brook Ln, Ashford, NC 27990   TEL: 571-555-0193
+DOS: 09/14/2024   ATTENDING: Dr. Samuel Achebe
+
+S: Pt here for f/u asthma, osteoarthritis of knee, gastroesophageal reflux disease.
+O: BP 138/84, HR 64, Wt 244 lbs
+Allergies: NKDA
+Current meds:
+- VENTOLIN (albuterol) 90 MCG/ACTUATION: 2 puffs INH Q4-6H PRN
+- IBUPROFEN 600mg: 1 tab PO TID
+- PROTONIX (pantoprazole) 40mg: 1 tab PO QD
+- CRESTOR (rosuvastatin) 10mg: 1 tab PO QD
+- ZOCOR (simvastatin) 20 MG: 1 tab PO QHS
+A/P:
+  #1 asthma
+  #2 osteoarthritis of knee
+  #3 gastroesophageal reflux disease
+  Initiated ALBUTEROL 90 mcg/actuation
+  Initiated IBUPROFEN 600 mg
+  Initiated PANTOPRAZOLE 40 mg
+  Initiated ROSUVASTATIN 10 mg
+  Initiated SIMVASTATIN 20 mg

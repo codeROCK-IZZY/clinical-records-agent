@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: CALLOWAY, SCOTT   MRN#28095048   D.O.B. 07/10/1969   SEX: M
+ADDR: 1437 Old Mill Ct, Glenmoor, PA 19990   TEL: 215-555-0186
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 11/14/2024
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Omar Haddad

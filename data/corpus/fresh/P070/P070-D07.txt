@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: WHITFIELD, AMANDA   MRN#44841083   D.O.B. 07/10/1983   SEX: F
+ADDR: 4443 Old Mill Ct, Riverton, VA 22195   TEL: 919-555-0188
+
+EXAM: Renal ultrasound
+DATE: 04/14/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: Mildly echogenic kidneys consistent with chronic medical renal disease. No hydronephrosis.
+
+Read by: Dr. Helena Voss

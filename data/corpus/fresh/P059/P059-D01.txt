@@ -1,0 +1,17 @@
+NORTHGATE PRIMARY CARE
+NAME: OBI, GARY   MRN#13676480   D.O.B. 07/01/1951   SEX: M
+ADDR: 3668 Chestnut Bend Rd, Brookhaven, VA 22190   TEL: 301-555-0188
+DOS: 04/15/2024   ATTENDING: Dr. Ingrid Solberg
+
+S: Pt here for f/u coronary artery disease, osteoarthritis of knee, chronic kidney disease stage 3.
+O: BP 138/71, HR 96, Wt 242 lbs
+Allergies: codeine (nausea and vomiting)
+Current meds:
+- Bayer 81 MG: 1 tab PO QD
+- NAPROXEN 500 MG: 1 tab PO BID
+A/P:
+  #1 coronary artery disease
+  #2 osteoarthritis of knee
+  #3 chronic kidney disease stage 3
+  Initiated ASPIRIN 81 mg
+  Initiated NAPROXEN 500 mg

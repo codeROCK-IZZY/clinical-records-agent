@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: ESPOSITO, DOROTHY   MRN#93422803   D.O.B. 10/08/1952   SEX: F
+ADDR: 2735 Cedar Brook Ln, Ashford, NC 27990   TEL: 571-555-0193
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 09/24/2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Priya Raman

@@ -1,0 +1,20 @@
+NORTHGATE PRIMARY CARE
+NAME: LINDQVIST, RAHUL   MRN#48001158   D.O.B. 06/12/1971   SEX: M
+ADDR: 689 Ferncliff Ave, Millbrook, MD 20990   TEL: 301-555-0144
+DOS: 05/09/2024   ATTENDING: Dr. Omar Haddad
+
+S: Pt here for f/u gastroesophageal reflux disease, benign prostatic hyperplasia, chronic obstructive pulmonary disease, chronic kidney disease stage 3.
+O: BP 129/76, HR 64, Wt 164 lbs
+Allergies: sulfa (rash)
+Current meds:
+- PROTONIX (pantoprazole) 40mg: 1 tab PO QD
+- FLOMAX (tamsulosin) 0.4mg: 1 cap PO QHS
+- VENTOLIN (albuterol) 90mcg/actuation: 2 puffs INH Q4-6H PRN
+A/P:
+  #1 gastroesophageal reflux disease
+  #2 benign prostatic hyperplasia
+  #3 chronic obstructive pulmonary disease
+  #4 chronic kidney disease stage 3
+  Initiated PANTOPRAZOLE 40 mg
+  Initiated TAMSULOSIN 0.4 mg
+  Initiated ALBUTEROL 90 mcg/actuation
