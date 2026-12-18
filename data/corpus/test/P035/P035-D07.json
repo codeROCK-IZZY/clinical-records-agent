@@ -1,0 +1,187 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-02-16T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p035",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "38032426"
+          }
+        ],
+        "name": [
+          {
+            "family": "Underhill",
+            "given": [
+              "Jacob"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1985-01-20",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "215-555-0193"
+          }
+        ],
+        "address": [
+          {
+            "text": "245 Quarry Stone Ln, Brookhaven, VA 22190"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "carvedilol 12.5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p035"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-16"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "tamsulosin 0.4 mg"
+        },
+        "subject": {
+          "reference": "Patient/p035"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-16"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "albuterol 90 mcg/actuation"
+        },
+        "subject": {
+          "reference": "Patient/p035"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-16"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "lisinopril 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p035"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-16"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms5",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "spironolactone 25 mg"
+        },
+        "subject": {
+          "reference": "Patient/p035"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-16"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms6",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sulfamethoxazole-trimethoprim 800-160 mg"
+        },
+        "subject": {
+          "reference": "Patient/p035"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-16"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "penicillin"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "hives"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p035"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al2",
+        "code": {
+          "text": "codeine"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "nausea and vomiting"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p035"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

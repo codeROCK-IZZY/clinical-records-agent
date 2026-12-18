@@ -1,0 +1,136 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-05-21T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p015",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "84050671"
+          }
+        ],
+        "name": [
+          {
+            "family": "Thornbury",
+            "given": [
+              "Melissa"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1961-04-17",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(703) 555-0159"
+          }
+        ],
+        "address": [
+          {
+            "text": "729 Cedar Brook Ln, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "metformin 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p015"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-05-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "metoprolol succinate 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/p015"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-05-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amoxicillin 875 mg"
+        },
+        "subject": {
+          "reference": "Patient/p015"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-05-21"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "penicillin"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "hives"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p015"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al2",
+        "code": {
+          "text": "latex"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "contact dermatitis"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p015"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

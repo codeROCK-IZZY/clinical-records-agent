@@ -1,0 +1,115 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-01-24T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p040",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "20580759"
+          }
+        ],
+        "name": [
+          {
+            "family": "Okafor",
+            "given": [
+              "George"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-10-08",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "301-555-0161"
+          }
+        ],
+        "address": [
+          {
+            "text": "3554 Larkspur Ct, Ashford, NC 27990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "gabapentin 300 mg"
+        },
+        "subject": {
+          "reference": "Patient/p040"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-01-24"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sulfamethoxazole-trimethoprim 800-160 mg"
+        },
+        "subject": {
+          "reference": "Patient/p040"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-01-24"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "fluticasone-salmeterol 250-50 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p040"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-01-24"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "sulfa"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "rash"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p040"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

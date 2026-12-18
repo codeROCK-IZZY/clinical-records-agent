@@ -1,0 +1,29 @@
+Oakridge Family Medicine
+Patient: Leila Bianchi    DOB: June 24, 1975    MRN: 47196569
+Phone: (703) 555-0104
+Date of visit: October 14, 2024
+Provider: Dr. Kofi Asante
+
+SUBJECTIVE
+Leila presents for follow-up of hyperlipidemia; atrial fibrillation; heart failure.
+
+OBJECTIVE
+Blood pressure 152/89 mmHg, heart rate 88 bpm, weight 132 lb.
+
+ALLERGIES
+peanuts (anaphylaxis), codeine (nausea and vomiting)
+
+MEDICATIONS
+- Rosuvastatin 10 mg: take 1 tablet by mouth once daily
+- Metoprolol succinate 50 mg: take 1 tablet by mouth once daily
+- Furosemide 40 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- hyperlipidemia
+- atrial fibrillation
+- heart failure
+
+PLAN
+- Start rosuvastatin 10 mg.
+- Start metoprolol succinate 50 mg.
+- Start furosemide 40 mg.

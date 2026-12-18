@@ -1,0 +1,26 @@
+Oakridge Family Medicine
+Patient: Daniel Moreau    DOB: July 17, 1959    MRN: 96309650
+Phone: (215) 555-0184
+Date of visit: February 20, 2024
+Provider: Dr. Ingrid Solberg
+
+SUBJECTIVE
+Daniel presents for follow-up of heart failure; essential hypertension.
+
+OBJECTIVE
+Blood pressure 152/70 mmHg, heart rate 71 bpm, weight 223 lb.
+
+ALLERGIES
+sulfa (rash), penicillin (hives)
+
+MEDICATIONS
+- Carvedilol 12.5 mg: take 1 tablet by mouth twice daily
+- Hydrochlorothiazide 25 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- heart failure
+- essential hypertension
+
+PLAN
+- Start carvedilol 12.5 mg.
+- Start hydrochlorothiazide 25 mg.

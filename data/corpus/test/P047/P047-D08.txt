@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: SESAY, MICHELLE   MRN#51315965   D.O.B. 08/27/1969   SEX: F
+ADDR: 4113 Maple Hollow Rd, Riverton, VA 22195   TEL: 571-555-0144
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 07/10/2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Samuel Achebe

@@ -1,0 +1,77 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-03-30T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p028",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "26408615"
+          }
+        ],
+        "name": [
+          {
+            "family": "Esposito",
+            "given": [
+              "Wei"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1972-09-10",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "919-555-0130"
+          }
+        ],
+        "address": [
+          {
+            "text": "7893 Chestnut Bend Rd, Ashford, NC 27990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "fluoxetine 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/p028"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-03-30"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "montelukast 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/p028"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-03-30"
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

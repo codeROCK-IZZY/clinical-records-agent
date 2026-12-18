@@ -1,0 +1,13 @@
+St. Aldric Medical Center
+Patient: Daniel Moreau    DOB: July 17, 1959    MRN: 96309650
+Phone: (215) 555-0184
+
+EXAM: Chest X-ray, PA and lateral
+DATE: December 2, 2024
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Marcus Ellery

@@ -1,0 +1,77 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-01-24T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p007",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "45192138"
+          }
+        ],
+        "name": [
+          {
+            "family": "Mensah",
+            "given": [
+              "Jacob"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1979-07-03",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(919) 555-0187"
+          }
+        ],
+        "address": [
+          {
+            "text": "841 Chestnut Bend Rd, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sertraline 100 mg"
+        },
+        "subject": {
+          "reference": "Patient/p007"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-01-24"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "gabapentin 300 mg"
+        },
+        "subject": {
+          "reference": "Patient/p007"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-01-24"
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

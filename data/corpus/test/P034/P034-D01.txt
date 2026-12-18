@@ -1,0 +1,16 @@
+NORTHGATE PRIMARY CARE
+NAME: MERRIWEATHER, RAHUL   MRN#58269175   D.O.B. 08/15/1968   SEX: M
+ADDR: 5898 Maple Hollow Rd, Millbrook, MD 20990   TEL: 301-555-0177
+DOS: 09/07/2024   ATTENDING: Dr. Grace Whitmore
+
+S: Pt here for f/u essential hypertension, atrial fibrillation.
+O: BP 157/75, HR 70, Wt 138 lbs
+Allergies: penicillin (hives), shellfish (anaphylaxis)
+Current meds:
+- Cozaar 50mg: 1 tab PO QD
+- WARFARIN 5 MG: 1 tab PO QD
+A/P:
+  #1 essential hypertension
+  #2 atrial fibrillation
+  Initiated LOSARTAN 50 mg
+  Initiated WARFARIN 5 mg

@@ -1,0 +1,132 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-07-13T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p032",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "69507313"
+          }
+        ],
+        "name": [
+          {
+            "family": "Moreau",
+            "given": [
+              "Gary"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1981-09-28",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "571-555-0105"
+          }
+        ],
+        "address": [
+          {
+            "text": "4505 Maple Hollow Rd, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "albuterol 90 mcg/actuation"
+        },
+        "subject": {
+          "reference": "Patient/p032"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-07-13"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amlodipine 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p032"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-07-13"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "aspirin 81 mg"
+        },
+        "subject": {
+          "reference": "Patient/p032"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-07-13"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sulfamethoxazole-trimethoprim 800-160 mg"
+        },
+        "subject": {
+          "reference": "Patient/p032"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-07-13"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "sulfa"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "rash"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p032"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

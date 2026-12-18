@@ -1,0 +1,111 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-05-14T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p038",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "74116277"
+          }
+        ],
+        "name": [
+          {
+            "family": "Mensah",
+            "given": [
+              "Linda"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1948-01-24",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "703-555-0104"
+          }
+        ],
+        "address": [
+          {
+            "text": "4957 Old Mill Ct, Brookhaven, VA 22190"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amlodipine 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p038"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-05-14"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sertraline 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/p038"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-05-14"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "rosuvastatin 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/p038"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-05-14"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "simvastatin 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p038"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-05-14"
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

@@ -1,0 +1,29 @@
+Oakridge Family Medicine
+Patient: Jason Farrow    DOB: February 3, 1988    MRN: 22716656
+Phone: (703) 555-0103
+Date of visit: March 12, 2024
+Provider: Dr. Helena Voss
+
+SUBJECTIVE
+Jason presents for follow-up of major depressive disorder; hypothyroidism; coronary artery disease.
+
+OBJECTIVE
+Blood pressure 119/86 mmHg, heart rate 68 bpm, weight 148 lb.
+
+ALLERGIES
+No known drug allergies
+
+MEDICATIONS
+- Sertraline 50 mg: take 1 tablet by mouth once daily
+- Levothyroxine 75 mcg: take 1 tablet by mouth once daily
+- Aspirin 81 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- major depressive disorder
+- hypothyroidism
+- coronary artery disease
+
+PLAN
+- Start sertraline 50 mg.
+- Start levothyroxine 75 mcg.
+- Start aspirin 81 mg.

@@ -1,0 +1,13 @@
+St. Aldric Medical Center
+Patient: Deborah Osei    DOB: September 7, 1948    MRN: 79459137
+Phone: (301) 555-0131
+
+EXAM: Chest X-ray, PA and lateral
+DATE: October 8, 2024
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Helena Voss

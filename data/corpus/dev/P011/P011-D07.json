@@ -1,0 +1,128 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-04-22T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p011",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "45181969"
+          }
+        ],
+        "name": [
+          {
+            "family": "Obi",
+            "given": [
+              "James"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1964-08-06",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(301) 555-0136"
+          }
+        ],
+        "address": [
+          {
+            "text": "9407 Quarry Stone Ln, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "aspirin 81 mg"
+        },
+        "subject": {
+          "reference": "Patient/p011"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-22"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "losartan 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/p011"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-22"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "lisinopril 40 mg"
+        },
+        "subject": {
+          "reference": "Patient/p011"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-22"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "spironolactone 25 mg"
+        },
+        "subject": {
+          "reference": "Patient/p011"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-22"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms5",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sulfamethoxazole-trimethoprim 800-160 mg"
+        },
+        "subject": {
+          "reference": "Patient/p011"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-22"
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

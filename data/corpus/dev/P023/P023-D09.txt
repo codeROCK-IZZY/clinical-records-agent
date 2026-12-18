@@ -1,0 +1,13 @@
+St. Aldric Medical Center
+Patient: Timothy Kensington    DOB: April 2, 1968    MRN: 43115434
+Phone: (919) 555-0159
+
+EXAM: Chest X-ray, PA and lateral
+DATE: December 3, 2025
+INDICATION: urinary tract infection
+
+FINDINGS: See impression.
+
+IMPRESSION: No acute cardiopulmonary process.
+
+Read by: Dr. Grace Whitmore

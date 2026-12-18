@@ -1,0 +1,111 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-02-20T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p030",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "54463093"
+          }
+        ],
+        "name": [
+          {
+            "family": "Kensington",
+            "given": [
+              "Jennifer"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1962-05-08",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "703-555-0121"
+          }
+        ],
+        "address": [
+          {
+            "text": "4901 Juniper Ridge Dr, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "montelukast 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/p030"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-20"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "naproxen 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p030"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-20"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "apixaban 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p030"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-20"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "azithromycin 250 mg"
+        },
+        "subject": {
+          "reference": "Patient/p030"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-02-20"
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

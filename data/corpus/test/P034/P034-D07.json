@@ -1,0 +1,136 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-11-13T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p034",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "58269175"
+          }
+        ],
+        "name": [
+          {
+            "family": "Merriweather",
+            "given": [
+              "Rahul"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-08-15",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "301-555-0177"
+          }
+        ],
+        "address": [
+          {
+            "text": "5898 Maple Hollow Rd, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "losartan 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/p034"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-11-13"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "warfarin 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p034"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-11-13"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ciprofloxacin 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p034"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-11-13"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "penicillin"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "hives"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p034"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al2",
+        "code": {
+          "text": "shellfish"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "anaphylaxis"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p034"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

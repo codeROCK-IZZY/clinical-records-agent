@@ -1,0 +1,24 @@
+OAKRIDGE FAMILY MEDICINE
+NAME: GALLAGHER, MICHELLE   MRN#18809691   D.O.B. 07/22/1944   SEX: F
+ADDR: 7645 Chestnut Bend Rd, Riverton, VA 22195   TEL: 919-555-0117
+DOS: 04/16/2024   ATTENDING: Dr. Grace Whitmore
+
+S: Pt here for f/u osteoarthritis of knee, asthma, low back pain, chronic kidney disease stage 3.
+O: BP 138/95, HR 95, Wt 168 lbs
+Allergies: sulfa (rash), aspirin (wheezing)
+Current meds:
+- NAPROXEN 500 MG: 1 tab PO BID
+- MONTELUKAST 10mg: 1 tab PO QHS
+- IBUPROFEN 400 MG: 1 tab PO Q6H PRN
+- ATORVASTATIN 40 MG: 1 tab PO QHS
+- ZOCOR (simvastatin) 20mg: 1 tab PO QHS
+A/P:
+  #1 osteoarthritis of knee
+  #2 asthma
+  #3 low back pain
+  #4 chronic kidney disease stage 3
+  Initiated NAPROXEN 500 mg
+  Initiated MONTELUKAST 10 mg
+  Initiated IBUPROFEN 400 mg
+  Initiated ATORVASTATIN 40 mg
+  Initiated SIMVASTATIN 20 mg

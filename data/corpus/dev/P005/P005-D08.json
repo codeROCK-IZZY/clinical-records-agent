@@ -1,0 +1,94 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-07-06T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p005",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "22716656"
+          }
+        ],
+        "name": [
+          {
+            "family": "Farrow",
+            "given": [
+              "Jason"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1988-02-03",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(703) 555-0103"
+          }
+        ],
+        "address": [
+          {
+            "text": "2024 Quarry Stone Ln, Ashford, NC 27990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sertraline 25 mg"
+        },
+        "subject": {
+          "reference": "Patient/p005"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-07-06"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "aspirin 325 mg"
+        },
+        "subject": {
+          "reference": "Patient/p005"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-07-06"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "azithromycin 250 mg"
+        },
+        "subject": {
+          "reference": "Patient/p005"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-07-06"
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

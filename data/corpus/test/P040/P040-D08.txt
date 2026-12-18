@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: OKAFOR, GEORGE   MRN#20580759   D.O.B. 10/08/1968   SEX: M
+ADDR: 3554 Larkspur Ct, Ashford, NC 27990   TEL: 301-555-0161
+
+EXAM: Lumbar spine X-ray
+DATE: 02/07/2025
+INDICATION: urinary tract infection
+
+FINDINGS: See impression.
+
+IMPRESSION: Mild degenerative disc disease at L4-L5. No fracture.
+
+Read by: Dr. Ingrid Solberg

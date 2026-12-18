@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: CASTELLANO, JONATHAN   MRN#95303766   D.O.B. 11/10/1963   SEX: M
+ADDR: 4650 Juniper Ridge Dr, Ashford, NC 27990   TEL: 919-555-0197
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 04/07/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: No acute cardiopulmonary process.
+
+Read by: Dr. Marcus Ellery

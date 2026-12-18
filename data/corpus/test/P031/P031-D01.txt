@@ -1,0 +1,20 @@
+NORTHGATE PRIMARY CARE
+NAME: CASTELLANO, JONATHAN   MRN#95303766   D.O.B. 11/10/1963   SEX: M
+ADDR: 4650 Juniper Ridge Dr, Ashford, NC 27990   TEL: 919-555-0197
+DOS: 06/23/2024   ATTENDING: Dr. Luis Montoya
+
+S: Pt here for f/u type 2 diabetes mellitus, osteoarthritis of knee, hyperlipidemia, chronic kidney disease stage 3.
+O: BP 136/76, HR 77, Wt 151 lbs
+Allergies: NKDA
+Current meds:
+- METFORMIN 1000 MG: 1 tab PO BID
+- NAPROXEN 500 MG: 1 tab PO BID
+- ROSUVASTATIN 10 MG: 1 tab PO QD
+A/P:
+  #1 type 2 diabetes mellitus
+  #2 osteoarthritis of knee
+  #3 hyperlipidemia
+  #4 chronic kidney disease stage 3
+  Initiated METFORMIN 1000 mg
+  Initiated NAPROXEN 500 mg
+  Initiated ROSUVASTATIN 10 mg

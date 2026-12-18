@@ -1,0 +1,115 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2024-11-29T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p029",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "36202135"
+          }
+        ],
+        "name": [
+          {
+            "family": "Esposito",
+            "given": [
+              "Ibrahim"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1985-09-01",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "215-555-0186"
+          }
+        ],
+        "address": [
+          {
+            "text": "6502 Juniper Ridge Dr, Ashford, NC 27990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ibuprofen 400 mg"
+        },
+        "subject": {
+          "reference": "Patient/p029"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-29"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "clopidogrel 75 mg"
+        },
+        "subject": {
+          "reference": "Patient/p029"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-29"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "levothyroxine 25 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p029"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-29"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "aspirin"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "wheezing"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p029"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

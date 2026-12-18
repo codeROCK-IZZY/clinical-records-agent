@@ -1,0 +1,19 @@
+NORTHGATE PRIMARY CARE
+NAME: ESPOSITO, IBRAHIM   MRN#36202135   D.O.B. 09/01/1985   SEX: M
+ADDR: 6502 Juniper Ridge Dr, Ashford, NC 27990   TEL: 215-555-0186
+DOS: 01/17/2024   ATTENDING: Dr. Ingrid Solberg
+
+S: Pt here for f/u low back pain, coronary artery disease, hypothyroidism.
+O: BP 123/73, HR 58, Wt 207 lbs
+Allergies: aspirin (wheezing)
+Current meds:
+- IBUPROFEN 400 MG: 1 tab PO Q6H PRN
+- Plavix 75mg: 1 tab PO QD
+- LEVOTHYROXINE 75mcg: 1 tab PO QD
+A/P:
+  #1 low back pain
+  #2 coronary artery disease
+  #3 hypothyroidism
+  Initiated IBUPROFEN 400 mg
+  Initiated CLOPIDOGREL 75 mg
+  Initiated LEVOTHYROXINE 75 mcg

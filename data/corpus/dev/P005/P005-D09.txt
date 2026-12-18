@@ -1,0 +1,13 @@
+Riverbend General Hospital
+Patient: Jason Farrow    DOB: February 3, 1988    MRN: 22716656
+Phone: (703) 555-0103
+
+EXAM: Chest X-ray, PA and lateral
+DATE: July 9, 2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Kofi Asante

@@ -1,0 +1,132 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-09-03T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p033",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "63774359"
+          }
+        ],
+        "name": [
+          {
+            "family": "Adeyemi",
+            "given": [
+              "Edward"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1948-11-12",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "919-555-0125"
+          }
+        ],
+        "address": [
+          {
+            "text": "5258 Harbor View Way, Ashford, NC 27990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "fluticasone-salmeterol 250-50 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p033"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-09-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "albuterol 90 mcg/actuation"
+        },
+        "subject": {
+          "reference": "Patient/p033"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-09-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "simvastatin 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p033"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-09-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sulfamethoxazole-trimethoprim 800-160 mg"
+        },
+        "subject": {
+          "reference": "Patient/p033"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-09-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "peanuts"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "anaphylaxis"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p033"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

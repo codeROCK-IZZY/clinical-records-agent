@@ -1,0 +1,13 @@
+Riverbend General Hospital
+Patient: Jason Novak    DOB: April 15, 1984    MRN: 17151773
+Phone: (703) 555-0174
+
+EXAM: Chest X-ray, PA and lateral
+DATE: February 5, 2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Priya Raman

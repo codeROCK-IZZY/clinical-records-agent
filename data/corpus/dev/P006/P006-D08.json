@@ -1,0 +1,153 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2024-11-26T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p006",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "96309650"
+          }
+        ],
+        "name": [
+          {
+            "family": "Moreau",
+            "given": [
+              "Daniel"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1959-07-17",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(215) 555-0184"
+          }
+        ],
+        "address": [
+          {
+            "text": "4563 Ferncliff Ave, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "carvedilol 12.5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p006"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-26"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "hydrochlorothiazide 12.5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p006"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-26"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "azithromycin 250 mg"
+        },
+        "subject": {
+          "reference": "Patient/p006"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-26"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amoxicillin 875 mg"
+        },
+        "subject": {
+          "reference": "Patient/p006"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-11-26"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "sulfa"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "rash"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p006"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al2",
+        "code": {
+          "text": "penicillin"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "hives"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p006"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

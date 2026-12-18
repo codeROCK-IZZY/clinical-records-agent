@@ -1,0 +1,115 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-10-07T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p021",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "48528624"
+          }
+        ],
+        "name": [
+          {
+            "family": "Petrov",
+            "given": [
+              "George"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1955-03-23",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(703) 555-0158"
+          }
+        ],
+        "address": [
+          {
+            "text": "2388 Willowmere St, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "clopidogrel 75 mg"
+        },
+        "subject": {
+          "reference": "Patient/p021"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-10-07"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "albuterol 90 mcg/actuation"
+        },
+        "subject": {
+          "reference": "Patient/p021"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-10-07"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "tramadol 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/p021"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-10-07"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "codeine"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "nausea and vomiting"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p021"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

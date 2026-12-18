@@ -1,0 +1,20 @@
+OAKRIDGE FAMILY MEDICINE
+NAME: LINDQVIST, HECTOR   MRN#26111424   D.O.B. 11/19/1975   SEX: M
+ADDR: 2698 Juniper Ridge Dr, Millbrook, MD 20990   TEL: 301-555-0175
+DOS: 05/01/2024   ATTENDING: Dr. Ingrid Solberg
+
+S: Pt here for f/u generalized anxiety disorder, hypothyroidism.
+O: BP 140/82, HR 85, Wt 238 lbs
+Allergies: peanuts (anaphylaxis), sulfa (rash)
+Current meds:
+- SERTRALINE 100mg: 1 tab PO QD
+- SYNTHROID (levothyroxine) 75 MCG: 1 tab PO QD
+- Crestor 10mg: 1 tab PO QD
+- SIMVASTATIN 20mg: 1 tab PO QHS
+A/P:
+  #1 generalized anxiety disorder
+  #2 hypothyroidism
+  Initiated SERTRALINE 100 mg
+  Initiated LEVOTHYROXINE 75 mcg
+  Initiated ROSUVASTATIN 10 mg
+  Initiated SIMVASTATIN 20 mg

@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: VALDIVIA, STEPHANIE   MRN#43849007   D.O.B. 05/17/1951   SEX: F
+ADDR: 2188 Larkspur Ct, Millbrook, MD 20990   TEL: 215-555-0176
+
+EXAM: Lumbar spine X-ray
+DATE: 02/06/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: Mild degenerative disc disease at L4-L5. No fracture.
+
+Read by: Dr. Marcus Ellery

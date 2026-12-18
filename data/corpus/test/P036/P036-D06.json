@@ -1,0 +1,132 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-04-17T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p036",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "39339345"
+          }
+        ],
+        "name": [
+          {
+            "family": "Merriweather",
+            "given": [
+              "David"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1948-11-10",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "215-555-0151"
+          }
+        ],
+        "address": [
+          {
+            "text": "474 Chestnut Bend Rd, Riverton, VA 22195"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "fluoxetine 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p036"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-04-17"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ibuprofen 400 mg"
+        },
+        "subject": {
+          "reference": "Patient/p036"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-04-17"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "atorvastatin 40 mg"
+        },
+        "subject": {
+          "reference": "Patient/p036"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-04-17"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "simvastatin 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p036"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-04-17"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "latex"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "contact dermatitis"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p036"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-08-23T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p044",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "16431581"
+          }
+        ],
+        "name": [
+          {
+            "family": "Iyer",
+            "given": [
+              "George"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1973-09-26",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "301-555-0195"
+          }
+        ],
+        "address": [
+          {
+            "text": "6475 Willowmere St, Ashford, NC 27990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "aspirin 81 mg"
+        },
+        "subject": {
+          "reference": "Patient/p044"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-08-23"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "metformin 1000 mg"
+        },
+        "subject": {
+          "reference": "Patient/p044"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-08-23"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "fluticasone-salmeterol 250-50 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p044"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-08-23"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amoxicillin 875 mg"
+        },
+        "subject": {
+          "reference": "Patient/p044"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-08-23"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "penicillin"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "hives"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p044"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

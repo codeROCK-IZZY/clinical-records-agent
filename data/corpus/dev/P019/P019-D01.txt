@@ -1,0 +1,29 @@
+Northgate Primary Care
+Patient: Ngozi Gallagher    DOB: August 22, 1957    MRN: 54351893
+Phone: (301) 555-0132
+Date of visit: September 25, 2024
+Provider: Dr. Marcus Ellery
+
+SUBJECTIVE
+Ngozi presents for follow-up of osteoarthritis of knee; hyperlipidemia; chronic kidney disease stage 3.
+
+OBJECTIVE
+Blood pressure 118/71 mmHg, heart rate 77 bpm, weight 140 lb.
+
+ALLERGIES
+shellfish (anaphylaxis), penicillin (hives)
+
+MEDICATIONS
+- Naproxen 500 mg: take 1 tablet by mouth twice daily
+- Rosuvastatin 10 mg: take 1 tablet by mouth once daily
+- Apixaban 5 mg: take 1 tablet by mouth twice daily
+
+ASSESSMENT
+- osteoarthritis of knee
+- hyperlipidemia
+- chronic kidney disease stage 3
+
+PLAN
+- Start naproxen 500 mg.
+- Start rosuvastatin 10 mg.
+- Start apixaban 5 mg.

@@ -1,0 +1,13 @@
+Riverbend General Hospital
+Patient: James Obi    DOB: August 6, 1964    MRN: 45181969
+Phone: (301) 555-0136
+
+EXAM: Chest X-ray, PA and lateral
+DATE: May 1, 2025
+INDICATION: urinary tract infection
+
+FINDINGS: See impression.
+
+IMPRESSION: No acute cardiopulmonary process.
+
+Read by: Dr. Samuel Achebe

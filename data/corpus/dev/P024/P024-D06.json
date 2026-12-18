@@ -1,0 +1,115 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-04-23T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p024",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "24703052"
+          }
+        ],
+        "name": [
+          {
+            "family": "Novak",
+            "given": [
+              "Nicholas"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1973-08-10",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(571) 555-0143"
+          }
+        ],
+        "address": [
+          {
+            "text": "1879 Larkspur Ct, Glenmoor, PA 19990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "naproxen 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p024"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-23"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "carvedilol 6.25 mg"
+        },
+        "subject": {
+          "reference": "Patient/p024"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-23"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "levothyroxine 75 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p024"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-04-23"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "latex"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "contact dermatitis"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p024"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

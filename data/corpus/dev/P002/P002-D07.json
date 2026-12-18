@@ -1,0 +1,111 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-05-01T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p002",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "21827863"
+          }
+        ],
+        "name": [
+          {
+            "family": "Underhill",
+            "given": [
+              "Andrew"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1944-03-23",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(571) 555-0150"
+          }
+        ],
+        "address": [
+          {
+            "text": "6622 Larkspur Ct, Brookhaven, VA 22190"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "naproxen 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p002"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-05-01"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "rosuvastatin 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p002"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-05-01"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "simvastatin 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p002"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-05-01"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ciprofloxacin 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p002"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-05-01"
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

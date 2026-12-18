@@ -1,0 +1,27 @@
+Oakridge Family Medicine
+Patient: Jacob Mensah    DOB: July 3, 1979    MRN: 45192138
+Phone: (919) 555-0187
+Date of visit: June 6, 2024
+Provider: Dr. Omar Haddad
+
+SUBJECTIVE
+Jacob presents for follow-up of generalized anxiety disorder; low back pain; chronic kidney disease stage 3.
+
+OBJECTIVE
+Blood pressure 125/77 mmHg, heart rate 74 bpm, weight 168 lb.
+
+ALLERGIES
+No known drug allergies
+
+MEDICATIONS
+- Sertraline 100 mg: take 1 tablet by mouth once daily
+- Neurontin (gabapentin) 300 mg: take 1 capsule by mouth at bedtime
+
+ASSESSMENT
+- generalized anxiety disorder
+- low back pain
+- chronic kidney disease stage 3
+
+PLAN
+- Start sertraline 100 mg.
+- Start gabapentin 300 mg.

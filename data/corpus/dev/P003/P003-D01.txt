@@ -1,0 +1,30 @@
+Oakridge Family Medicine
+Patient: Stephanie Osei    DOB: August 28, 1973    MRN: 13795408
+Phone: (301) 555-0108
+Date of visit: March 22, 2024
+Provider: Dr. Priya Raman
+
+SUBJECTIVE
+Stephanie presents for follow-up of hypothyroidism; low back pain; major depressive disorder; chronic kidney disease stage 3.
+
+OBJECTIVE
+Blood pressure 138/81 mmHg, heart rate 81 bpm, weight 216 lb.
+
+ALLERGIES
+iodinated contrast (hives)
+
+MEDICATIONS
+- Levothyroxine 75 mcg: take 1 tablet by mouth once daily
+- Ibuprofen 400 mg: take 1 tablet by mouth every 6 hours as needed
+- Sertraline 50 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- hypothyroidism
+- low back pain
+- major depressive disorder
+- chronic kidney disease stage 3
+
+PLAN
+- Start levothyroxine 75 mcg.
+- Start ibuprofen 400 mg.
+- Start sertraline 50 mg.

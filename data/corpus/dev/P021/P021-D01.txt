@@ -1,0 +1,27 @@
+Oakridge Family Medicine
+Patient: George Petrov    DOB: March 23, 1955    MRN: 48528624
+Phone: (703) 555-0158
+Date of visit: October 25, 2024
+Provider: Dr. Kofi Asante
+
+SUBJECTIVE
+George presents for follow-up of coronary artery disease; chronic obstructive pulmonary disease; chronic kidney disease stage 3.
+
+OBJECTIVE
+Blood pressure 157/73 mmHg, heart rate 94 bpm, weight 194 lb.
+
+ALLERGIES
+codeine (nausea and vomiting)
+
+MEDICATIONS
+- Plavix (clopidogrel) 75 mg: take 1 tablet by mouth once daily
+- Albuterol 90 mcg/actuation: take 2 puffs by inhalation every 4 to 6 hours as needed
+
+ASSESSMENT
+- coronary artery disease
+- chronic obstructive pulmonary disease
+- chronic kidney disease stage 3
+
+PLAN
+- Start clopidogrel 75 mg.
+- Start albuterol 90 mcg/actuation.

@@ -1,0 +1,31 @@
+Northgate Primary Care
+Patient: James Obi    DOB: August 6, 1964    MRN: 45181969
+Phone: (301) 555-0136
+Date of visit: July 20, 2024
+Provider: Dr. Kofi Asante
+
+SUBJECTIVE
+James presents for follow-up of coronary artery disease; essential hypertension; chronic kidney disease stage 3.
+
+OBJECTIVE
+Blood pressure 136/96 mmHg, heart rate 64 bpm, weight 218 lb.
+
+ALLERGIES
+No known drug allergies
+
+MEDICATIONS
+- Aspirin 81 mg: take 1 tablet by mouth once daily
+- Losartan 50 mg: take 1 tablet by mouth once daily
+- Lisinopril 20 mg: take 1 tablet by mouth once daily
+- Spironolactone 25 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- coronary artery disease
+- essential hypertension
+- chronic kidney disease stage 3
+
+PLAN
+- Start aspirin 81 mg.
+- Start losartan 50 mg.
+- Start lisinopril 20 mg.
+- Start spironolactone 25 mg.

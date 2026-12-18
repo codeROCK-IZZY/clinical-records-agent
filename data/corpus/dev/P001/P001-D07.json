@@ -1,0 +1,153 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-07-27T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p001",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "81735650"
+          }
+        ],
+        "name": [
+          {
+            "family": "Esposito",
+            "given": [
+              "James"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1989-04-27",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(301) 555-0102"
+          }
+        ],
+        "address": [
+          {
+            "text": "4398 Ferncliff Ave, Brookhaven, VA 22190"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "fluticasone-salmeterol 250-50 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p001"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-07-27"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sertraline 100 mg"
+        },
+        "subject": {
+          "reference": "Patient/p001"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-07-27"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "naproxen 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p001"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-07-27"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amoxicillin 875 mg"
+        },
+        "subject": {
+          "reference": "Patient/p001"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-07-27"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "iodinated contrast"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "hives"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p001"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al2",
+        "code": {
+          "text": "peanuts"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "anaphylaxis"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p001"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

@@ -1,0 +1,13 @@
+Riverbend General Hospital
+Patient: Joseph Haldane    DOB: June 18, 1963    MRN: 40511426
+Phone: (919) 555-0174
+
+EXAM: Chest X-ray, PA and lateral
+DATE: March 12, 2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Helena Voss

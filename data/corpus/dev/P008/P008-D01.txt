@@ -1,0 +1,26 @@
+Oakridge Family Medicine
+Patient: Jason Novak    DOB: April 15, 1984    MRN: 17151773
+Phone: (703) 555-0174
+Date of visit: May 16, 2024
+Provider: Dr. Grace Whitmore
+
+SUBJECTIVE
+Jason presents for follow-up of type 2 diabetes mellitus; coronary artery disease.
+
+OBJECTIVE
+Blood pressure 125/89 mmHg, heart rate 89 bpm, weight 172 lb.
+
+ALLERGIES
+sulfa (rash), iodinated contrast (hives)
+
+MEDICATIONS
+- Insulin glargine 100 units/mL: take 18 units under the skin at bedtime
+- Aspirin 81 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- type 2 diabetes mellitus
+- coronary artery disease
+
+PLAN
+- Start insulin glargine 100 units/mL.
+- Start aspirin 81 mg.

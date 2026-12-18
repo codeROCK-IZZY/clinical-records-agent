@@ -1,0 +1,153 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-01-25T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p045",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "22128488"
+          }
+        ],
+        "name": [
+          {
+            "family": "Obi",
+            "given": [
+              "Wei"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1960-02-28",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "703-555-0169"
+          }
+        ],
+        "address": [
+          {
+            "text": "1964 Cedar Brook Ln, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "levothyroxine 75 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p045"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-01-25"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "warfarin 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p045"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-01-25"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "atorvastatin 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p045"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-01-25"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "simvastatin 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p045"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2025-01-25"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "aspirin"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "wheezing"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p045"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al2",
+        "code": {
+          "text": "peanuts"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "anaphylaxis"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p045"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-03-06T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p003",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "13795408"
+          }
+        ],
+        "name": [
+          {
+            "family": "Osei",
+            "given": [
+              "Stephanie"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1973-08-28",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(301) 555-0108"
+          }
+        ],
+        "address": [
+          {
+            "text": "4440 Willowmere St, Brookhaven, VA 22190"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "levothyroxine 100 mcg"
+        },
+        "subject": {
+          "reference": "Patient/p003"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-03-06"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ibuprofen 400 mg"
+        },
+        "subject": {
+          "reference": "Patient/p003"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-03-06"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "sertraline 50 mg"
+        },
+        "subject": {
+          "reference": "Patient/p003"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-03-06"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "code": {
+          "text": "iodinated contrast"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "hives"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p003"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

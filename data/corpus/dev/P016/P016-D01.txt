@@ -1,0 +1,29 @@
+Northgate Primary Care
+Patient: Deborah Osei    DOB: September 7, 1948    MRN: 79459137
+Phone: (301) 555-0131
+Date of visit: January 19, 2024
+Provider: Dr. Marcus Ellery
+
+SUBJECTIVE
+Deborah presents for follow-up of chronic obstructive pulmonary disease; atrial fibrillation; essential hypertension.
+
+OBJECTIVE
+Blood pressure 119/81 mmHg, heart rate 91 bpm, weight 196 lb.
+
+ALLERGIES
+No known drug allergies
+
+MEDICATIONS
+- Fluticasone-salmeterol 250-50 mcg: take 1 puff by inhalation twice daily
+- Apixaban 5 mg: take 1 tablet by mouth twice daily
+- Hydrochlorothiazide 25 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- chronic obstructive pulmonary disease
+- atrial fibrillation
+- essential hypertension
+
+PLAN
+- Start fluticasone-salmeterol 250-50 mcg.
+- Start apixaban 5 mg.
+- Start hydrochlorothiazide 25 mg.

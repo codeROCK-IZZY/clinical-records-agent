@@ -1,0 +1,21 @@
+NORTHGATE PRIMARY CARE
+NAME: VALDIVIA, STEPHANIE   MRN#43849007   D.O.B. 05/17/1951   SEX: F
+ADDR: 2188 Larkspur Ct, Millbrook, MD 20990   TEL: 215-555-0176
+DOS: 08/06/2024   ATTENDING: Dr. Marcus Ellery
+
+S: Pt here for f/u osteoarthritis of knee, chronic obstructive pulmonary disease, essential hypertension.
+O: BP 142/86, HR 70, Wt 216 lbs
+Allergies: codeine (nausea and vomiting)
+Current meds:
+- ADVIL (ibuprofen) 600 MG: 1 tab PO TID
+- ALBUTEROL 90mcg/actuation: 2 puffs INH Q4-6H PRN
+- MICROZIDE (hydrochlorothiazide) 25 MG: 1 tab PO QD
+- WARFARIN 5 MG: 1 tab PO QD
+A/P:
+  #1 osteoarthritis of knee
+  #2 chronic obstructive pulmonary disease
+  #3 essential hypertension
+  Initiated IBUPROFEN 600 mg
+  Initiated ALBUTEROL 90 mcg/actuation
+  Initiated HYDROCHLOROTHIAZIDE 25 mg
+  Initiated WARFARIN 5 mg

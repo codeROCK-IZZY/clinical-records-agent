@@ -1,0 +1,21 @@
+NORTHGATE PRIMARY CARE
+NAME: MERRIWEATHER, DAVID   MRN#39339345   D.O.B. 11/10/1948   SEX: M
+ADDR: 474 Chestnut Bend Rd, Riverton, VA 22195   TEL: 215-555-0151
+DOS: 06/23/2024   ATTENDING: Dr. Grace Whitmore
+
+S: Pt here for f/u major depressive disorder, low back pain, chronic kidney disease stage 3.
+O: BP 150/95, HR 95, Wt 158 lbs
+Allergies: latex (contact dermatitis)
+Current meds:
+- Prozac 20mg: 1 cap PO QD
+- Motrin 400 MG: 1 tab PO Q6H PRN
+- Lipitor 40 MG: 1 tab PO QHS
+- Zocor 20mg: 1 tab PO QHS
+A/P:
+  #1 major depressive disorder
+  #2 low back pain
+  #3 chronic kidney disease stage 3
+  Initiated FLUOXETINE 20 mg
+  Initiated IBUPROFEN 400 mg
+  Initiated ATORVASTATIN 40 mg
+  Initiated SIMVASTATIN 20 mg

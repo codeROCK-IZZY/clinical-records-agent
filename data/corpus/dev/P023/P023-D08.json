@@ -1,0 +1,128 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-11-22T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p023",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "43115434"
+          }
+        ],
+        "name": [
+          {
+            "family": "Kensington",
+            "given": [
+              "Timothy"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-04-02",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(919) 555-0159"
+          }
+        ],
+        "address": [
+          {
+            "text": "3476 Maple Hollow Rd, Millbrook, MD 20990"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ibuprofen 600 mg"
+        },
+        "subject": {
+          "reference": "Patient/p023"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-11-22"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "simvastatin 40 mg"
+        },
+        "subject": {
+          "reference": "Patient/p023"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-11-22"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "tamsulosin 0.4 mg"
+        },
+        "subject": {
+          "reference": "Patient/p023"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-11-22"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "clopidogrel 75 mg"
+        },
+        "subject": {
+          "reference": "Patient/p023"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-11-22"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms5",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "ciprofloxacin 500 mg"
+        },
+        "subject": {
+          "reference": "Patient/p023"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-11-22"
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

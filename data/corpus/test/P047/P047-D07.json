@@ -1,0 +1,77 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-06-26T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p047",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "51315965"
+          }
+        ],
+        "name": [
+          {
+            "family": "Sesay",
+            "given": [
+              "Michelle"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1969-08-27",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "571-555-0144"
+          }
+        ],
+        "address": [
+          {
+            "text": "4113 Maple Hollow Rd, Riverton, VA 22195"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "omeprazole 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p047"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-06-26"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "amoxicillin 875 mg"
+        },
+        "subject": {
+          "reference": "Patient/p047"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-06-26"
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

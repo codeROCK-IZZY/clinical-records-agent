@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: KENSINGTON, JENNIFER   MRN#54463093   D.O.B. 05/08/1962   SEX: F
+ADDR: 4901 Juniper Ridge Dr, Millbrook, MD 20990   TEL: 703-555-0121
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 03/03/2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Helena Voss

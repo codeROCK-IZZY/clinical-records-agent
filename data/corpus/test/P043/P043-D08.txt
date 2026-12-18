@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: BIANCHI, JENNIFER   MRN#47426894   D.O.B. 03/01/1943   SEX: F
+ADDR: 866 Larkspur Ct, Brookhaven, VA 22190   TEL: 919-555-0185
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 07/14/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: No acute cardiopulmonary process.
+
+Read by: Dr. Kofi Asante

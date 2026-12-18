@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: FERREIRA, KIMBERLY   MRN#23292218   D.O.B. 04/23/1967   SEX: F
+ADDR: 7276 Larkspur Ct, Riverton, VA 22195   TEL: 703-555-0199
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 12/14/2024
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Grace Whitmore

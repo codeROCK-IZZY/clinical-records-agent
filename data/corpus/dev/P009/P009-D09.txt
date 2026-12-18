@@ -1,0 +1,13 @@
+Riverbend General Hospital
+Patient: Michael Farrow    DOB: March 17, 1975    MRN: 76558379
+Phone: (215) 555-0152
+
+EXAM: Chest X-ray, PA and lateral
+DATE: March 3, 2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Ingrid Solberg

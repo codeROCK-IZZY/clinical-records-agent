@@ -1,0 +1,19 @@
+OAKRIDGE FAMILY MEDICINE
+NAME: BIANCHI, JENNIFER   MRN#47426894   D.O.B. 03/01/1943   SEX: F
+ADDR: 866 Larkspur Ct, Brookhaven, VA 22190   TEL: 919-555-0185
+DOS: 07/18/2024   ATTENDING: Dr. Marcus Ellery
+
+S: Pt here for f/u major depressive disorder, low back pain, atrial fibrillation.
+O: BP 129/81, HR 90, Wt 143 lbs
+Allergies: aspirin (wheezing)
+Current meds:
+- FLUOXETINE 20mg: 1 cap PO QD
+- GABAPENTIN 300mg: 1 cap PO QHS
+- Eliquis 5 MG: 1 tab PO BID
+A/P:
+  #1 major depressive disorder
+  #2 low back pain
+  #3 atrial fibrillation
+  Initiated FLUOXETINE 20 mg
+  Initiated GABAPENTIN 300 mg
+  Initiated APIXABAN 5 mg

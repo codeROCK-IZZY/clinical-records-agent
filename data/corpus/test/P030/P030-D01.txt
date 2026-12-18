@@ -1,0 +1,19 @@
+NORTHGATE PRIMARY CARE
+NAME: KENSINGTON, JENNIFER   MRN#54463093   D.O.B. 05/08/1962   SEX: F
+ADDR: 4901 Juniper Ridge Dr, Millbrook, MD 20990   TEL: 703-555-0121
+DOS: 02/27/2024   ATTENDING: Dr. Ingrid Solberg
+
+S: Pt here for f/u asthma, osteoarthritis of knee, atrial fibrillation.
+O: BP 129/95, HR 77, Wt 167 lbs
+Allergies: NKDA
+Current meds:
+- SINGULAIR (montelukast) 10mg: 1 tab PO QHS
+- NAPROSYN (naproxen) 500mg: 1 tab PO BID
+- APIXABAN 5mg: 1 tab PO BID
+A/P:
+  #1 asthma
+  #2 osteoarthritis of knee
+  #3 atrial fibrillation
+  Initiated MONTELUKAST 10 mg
+  Initiated NAPROXEN 500 mg
+  Initiated APIXABAN 5 mg

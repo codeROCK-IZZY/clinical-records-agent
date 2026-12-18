@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: MENSAH, LINDA   MRN#74116277   D.O.B. 01/24/1948   SEX: F
+ADDR: 4957 Old Mill Ct, Brookhaven, VA 22190   TEL: 703-555-0104
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 05/21/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: No acute cardiopulmonary process.
+
+Read by: Dr. Ingrid Solberg

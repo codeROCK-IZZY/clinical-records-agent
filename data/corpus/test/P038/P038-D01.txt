@@ -1,0 +1,20 @@
+NORTHGATE PRIMARY CARE
+NAME: MENSAH, LINDA   MRN#74116277   D.O.B. 01/24/1948   SEX: F
+ADDR: 4957 Old Mill Ct, Brookhaven, VA 22190   TEL: 703-555-0104
+DOS: 09/09/2024   ATTENDING: Dr. Priya Raman
+
+S: Pt here for f/u essential hypertension, major depressive disorder.
+O: BP 147/70, HR 83, Wt 175 lbs
+Allergies: NKDA
+Current meds:
+- AMLODIPINE 5mg: 1 tab PO QD
+- Zoloft 50 MG: 1 tab PO QD
+- Crestor 10 MG: 1 tab PO QD
+- SIMVASTATIN 20 MG: 1 tab PO QHS
+A/P:
+  #1 essential hypertension
+  #2 major depressive disorder
+  Initiated AMLODIPINE 5 mg
+  Initiated SERTRALINE 50 mg
+  Initiated ROSUVASTATIN 10 mg
+  Initiated SIMVASTATIN 20 mg

@@ -1,0 +1,94 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2024-09-18T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p016",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "79459137"
+          }
+        ],
+        "name": [
+          {
+            "family": "Osei",
+            "given": [
+              "Deborah"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1948-09-07",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(301) 555-0131"
+          }
+        ],
+        "address": [
+          {
+            "text": "1102 Maple Hollow Rd, Riverton, VA 22195"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "apixaban 5 mg"
+        },
+        "subject": {
+          "reference": "Patient/p016"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-09-18"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "hydrochlorothiazide 25 mg"
+        },
+        "subject": {
+          "reference": "Patient/p016"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-09-18"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "azithromycin 250 mg"
+        },
+        "subject": {
+          "reference": "Patient/p016"
+        },
+        "informationSource": {
+          "display": "Corner Pharmacy #114"
+        },
+        "dateAsserted": "2024-09-18"
+      }
+    }
+  ],
+  "meta": {
+    "source": "Corner Pharmacy #114"
+  }
+}

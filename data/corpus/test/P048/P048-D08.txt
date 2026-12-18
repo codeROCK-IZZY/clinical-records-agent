@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: QUINTERO, IBRAHIM   MRN#21411721   D.O.B. 01/16/1947   SEX: M
+ADDR: 9536 Larkspur Ct, Ashford, NC 27990   TEL: 215-555-0196
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 11/29/2024
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Grace Whitmore

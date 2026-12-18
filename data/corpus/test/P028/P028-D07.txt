@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: ESPOSITO, WEI   MRN#26408615   D.O.B. 09/10/1972   SEX: M
+ADDR: 7893 Chestnut Bend Rd, Ashford, NC 27990   TEL: 919-555-0130
+
+EXAM: Renal ultrasound
+DATE: 04/01/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: Mildly echogenic kidneys consistent with chronic medical renal disease. No hydronephrosis.
+
+Read by: Dr. Omar Haddad

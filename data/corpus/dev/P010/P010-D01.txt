@@ -1,0 +1,29 @@
+Northgate Primary Care
+Patient: Paul Tanaka    DOB: August 22, 1978    MRN: 43677477
+Phone: (919) 555-0104
+Date of visit: April 12, 2024
+Provider: Dr. Luis Montoya
+
+SUBJECTIVE
+Paul presents for follow-up of benign prostatic hyperplasia; hyperlipidemia; coronary artery disease.
+
+OBJECTIVE
+Blood pressure 136/77 mmHg, heart rate 60 bpm, weight 133 lb.
+
+ALLERGIES
+peanuts (anaphylaxis)
+
+MEDICATIONS
+- Flomax (tamsulosin) 0.4 mg: take 1 capsule by mouth at bedtime
+- Rosuvastatin 10 mg: take 1 tablet by mouth once daily
+- Clopidogrel 75 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- benign prostatic hyperplasia
+- hyperlipidemia
+- coronary artery disease
+
+PLAN
+- Start tamsulosin 0.4 mg.
+- Start rosuvastatin 10 mg.
+- Start clopidogrel 75 mg.

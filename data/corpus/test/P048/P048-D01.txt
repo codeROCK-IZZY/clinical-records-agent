@@ -1,0 +1,19 @@
+NORTHGATE PRIMARY CARE
+NAME: QUINTERO, IBRAHIM   MRN#21411721   D.O.B. 01/16/1947   SEX: M
+ADDR: 9536 Larkspur Ct, Ashford, NC 27990   TEL: 215-555-0196
+DOS: 02/23/2024   ATTENDING: Dr. Samuel Achebe
+
+S: Pt here for f/u atrial fibrillation, benign prostatic hyperplasia, gastroesophageal reflux disease.
+O: BP 120/84, HR 63, Wt 204 lbs
+Allergies: latex (contact dermatitis)
+Current meds:
+- WARFARIN 5mg: 1 tab PO QD
+- TAMSULOSIN 0.4 MG: 1 cap PO QHS
+- PRILOSEC (omeprazole) 20 MG: 1 cap PO QD
+A/P:
+  #1 atrial fibrillation
+  #2 benign prostatic hyperplasia
+  #3 gastroesophageal reflux disease
+  Initiated WARFARIN 5 mg
+  Initiated TAMSULOSIN 0.4 mg
+  Initiated OMEPRAZOLE 20 mg

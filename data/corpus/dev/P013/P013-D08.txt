@@ -1,0 +1,13 @@
+St. Aldric Medical Center
+Patient: Justin Pemberton    DOB: May 8, 1982    MRN: 15174752
+Phone: (571) 555-0168
+
+EXAM: Right knee X-ray, 3 views
+DATE: December 16, 2024
+INDICATION: urinary tract infection
+
+FINDINGS: See impression.
+
+IMPRESSION: Moderate medial joint space narrowing consistent with osteoarthritis.
+
+Read by: Dr. Helena Voss

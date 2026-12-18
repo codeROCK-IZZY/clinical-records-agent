@@ -1,0 +1,29 @@
+Oakridge Family Medicine
+Patient: Kimberly Mensah    DOB: December 10, 1979    MRN: 72121293
+Phone: (301) 555-0100
+Date of visit: April 16, 2024
+Provider: Dr. Kofi Asante
+
+SUBJECTIVE
+Kimberly presents for follow-up of chronic obstructive pulmonary disease; asthma; osteoarthritis of knee.
+
+OBJECTIVE
+Blood pressure 131/70 mmHg, heart rate 69 bpm, weight 137 lb.
+
+ALLERGIES
+No known drug allergies
+
+MEDICATIONS
+- ProAir (albuterol) 90 mcg/actuation: take 2 puffs by inhalation every 4 to 6 hours as needed
+- Montelukast 10 mg: take 1 tablet by mouth at bedtime
+- Advil (ibuprofen) 600 mg: take 1 tablet by mouth three times daily
+
+ASSESSMENT
+- chronic obstructive pulmonary disease
+- asthma
+- osteoarthritis of knee
+
+PLAN
+- Start albuterol 90 mcg/actuation.
+- Start montelukast 10 mg.
+- Start ibuprofen 600 mg.

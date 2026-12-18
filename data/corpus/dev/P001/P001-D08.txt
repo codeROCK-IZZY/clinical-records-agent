@@ -1,0 +1,13 @@
+St. Aldric Medical Center
+Patient: James Esposito    DOB: April 27, 1989    MRN: 81735650
+Phone: (301) 555-0102
+
+EXAM: Chest X-ray, PA and lateral
+DATE: August 16, 2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Priya Raman

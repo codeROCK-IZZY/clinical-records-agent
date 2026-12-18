@@ -1,0 +1,29 @@
+Northgate Primary Care
+Patient: Leila Kowalczyk    DOB: April 19, 1945    MRN: 36909755
+Phone: (215) 555-0173
+Date of visit: April 26, 2024
+Provider: Dr. Joanna Kerr
+
+SUBJECTIVE
+Leila presents for follow-up of hyperlipidemia; asthma; atrial fibrillation.
+
+OBJECTIVE
+Blood pressure 128/76 mmHg, heart rate 64 bpm, weight 176 lb.
+
+ALLERGIES
+No known drug allergies
+
+MEDICATIONS
+- Simvastatin 40 mg: take 1 tablet by mouth at bedtime
+- Albuterol 90 mcg/actuation: take 2 puffs by inhalation every 4 to 6 hours as needed
+- Warfarin 5 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- hyperlipidemia
+- asthma
+- atrial fibrillation
+
+PLAN
+- Start simvastatin 40 mg.
+- Start albuterol 90 mcg/actuation.
+- Start warfarin 5 mg.

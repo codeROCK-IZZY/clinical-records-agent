@@ -1,0 +1,29 @@
+Oakridge Family Medicine
+Patient: Nancy Castellano    DOB: December 1, 1976    MRN: 63933313
+Phone: (571) 555-0138
+Date of visit: August 17, 2024
+Provider: Dr. Kofi Asante
+
+SUBJECTIVE
+Nancy presents for follow-up of asthma; heart failure; gastroesophageal reflux disease.
+
+OBJECTIVE
+Blood pressure 151/87 mmHg, heart rate 79 bpm, weight 138 lb.
+
+ALLERGIES
+No known drug allergies
+
+MEDICATIONS
+- Singulair (montelukast) 10 mg: take 1 tablet by mouth at bedtime
+- Furosemide 40 mg: take 1 tablet by mouth once daily
+- Omeprazole 20 mg: take 1 capsule by mouth once daily
+
+ASSESSMENT
+- asthma
+- heart failure
+- gastroesophageal reflux disease
+
+PLAN
+- Start montelukast 10 mg.
+- Start furosemide 40 mg.
+- Start omeprazole 20 mg.

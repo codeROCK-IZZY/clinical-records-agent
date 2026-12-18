@@ -1,0 +1,30 @@
+Oakridge Family Medicine
+Patient: Elizabeth Dunmore    DOB: February 1, 1963    MRN: 79042225
+Phone: (571) 555-0196
+Date of visit: March 21, 2024
+Provider: Dr. Omar Haddad
+
+SUBJECTIVE
+Elizabeth presents for follow-up of chronic obstructive pulmonary disease; type 2 diabetes mellitus.
+
+OBJECTIVE
+Blood pressure 128/84 mmHg, heart rate 88 bpm, weight 141 lb.
+
+ALLERGIES
+shellfish (anaphylaxis), penicillin (hives)
+
+MEDICATIONS
+- Albuterol 90 mcg/actuation: take 2 puffs by inhalation every 4 to 6 hours as needed
+- Glucophage (metformin) 1000 mg: take 1 tablet by mouth twice daily
+- Warfarin 5 mg: take 1 tablet by mouth once daily
+- Ibuprofen 400 mg: take 1 tablet by mouth every 6 hours as needed
+
+ASSESSMENT
+- chronic obstructive pulmonary disease
+- type 2 diabetes mellitus
+
+PLAN
+- Start albuterol 90 mcg/actuation.
+- Start metformin 1000 mg.
+- Start warfarin 5 mg.
+- Start ibuprofen 400 mg.

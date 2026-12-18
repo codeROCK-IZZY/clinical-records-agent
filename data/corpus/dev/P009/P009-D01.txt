@@ -1,0 +1,29 @@
+Oakridge Family Medicine
+Patient: Michael Farrow    DOB: March 17, 1975    MRN: 76558379
+Phone: (215) 555-0152
+Date of visit: March 1, 2024
+Provider: Dr. Samuel Achebe
+
+SUBJECTIVE
+Michael presents for follow-up of gastroesophageal reflux disease; type 2 diabetes mellitus; hyperlipidemia.
+
+OBJECTIVE
+Blood pressure 125/94 mmHg, heart rate 92 bpm, weight 204 lb.
+
+ALLERGIES
+codeine (nausea and vomiting), penicillin (hives)
+
+MEDICATIONS
+- Pantoprazole 40 mg: take 1 tablet by mouth once daily
+- Insulin glargine 100 units/mL: take 18 units under the skin at bedtime
+- Crestor (rosuvastatin) 10 mg: take 1 tablet by mouth once daily
+
+ASSESSMENT
+- gastroesophageal reflux disease
+- type 2 diabetes mellitus
+- hyperlipidemia
+
+PLAN
+- Start pantoprazole 40 mg.
+- Start insulin glargine 100 units/mL.
+- Start rosuvastatin 10 mg.

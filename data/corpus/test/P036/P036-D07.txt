@@ -1,0 +1,13 @@
+RIVERBEND GENERAL HOSPITAL
+NAME: MERRIWEATHER, DAVID   MRN#39339345   D.O.B. 11/10/1948   SEX: M
+ADDR: 474 Chestnut Bend Rd, Riverton, VA 22195   TEL: 215-555-0151
+
+EXAM: Renal ultrasound
+DATE: 04/28/2025
+INDICATION: follow-up
+
+FINDINGS: See impression.
+
+IMPRESSION: Mildly echogenic kidneys consistent with chronic medical renal disease. No hydronephrosis.
+
+Read by: Dr. Grace Whitmore

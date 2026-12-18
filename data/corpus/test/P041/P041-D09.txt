@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: LINDQVIST, HECTOR   MRN#26111424   D.O.B. 11/19/1975   SEX: M
+ADDR: 2698 Juniper Ridge Dr, Millbrook, MD 20990   TEL: 301-555-0175
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 04/18/2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Marcus Ellery

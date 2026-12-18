@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: UNDERHILL, SANDRA   MRN#36675741   D.O.B. 06/06/1961   SEX: F
+ADDR: 6057 Chestnut Bend Rd, Glenmoor, PA 19990   TEL: 919-555-0186
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 05/23/2025
+INDICATION: community-acquired pneumonia
+
+FINDINGS: See impression.
+
+IMPRESSION: Improving right lower lobe opacity consistent with resolving pneumonia.
+
+Read by: Dr. Helena Voss

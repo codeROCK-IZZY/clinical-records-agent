@@ -1,0 +1,94 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "timestamp": "2025-08-03T09:00:00Z",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p018",
+        "identifier": [
+          {
+            "system": "urn:mrn",
+            "value": "63933313"
+          }
+        ],
+        "name": [
+          {
+            "family": "Castellano",
+            "given": [
+              "Nancy"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1976-12-01",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(571) 555-0138"
+          }
+        ],
+        "address": [
+          {
+            "text": "1518 Juniper Ridge Dr, Riverton, VA 22195"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "montelukast 10 mg"
+        },
+        "subject": {
+          "reference": "Patient/p018"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-08-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "furosemide 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p018"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-08-03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ms3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "omeprazole 20 mg"
+        },
+        "subject": {
+          "reference": "Patient/p018"
+        },
+        "informationSource": {
+          "display": "HealthMart Pharmacy #208"
+        },
+        "dateAsserted": "2025-08-03"
+      }
+    }
+  ],
+  "meta": {
+    "source": "HealthMart Pharmacy #208"
+  }
+}

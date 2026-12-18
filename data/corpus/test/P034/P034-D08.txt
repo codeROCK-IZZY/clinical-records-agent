@@ -1,0 +1,13 @@
+ST. ALDRIC MEDICAL CENTER
+NAME: MERRIWEATHER, RAHUL   MRN#58269175   D.O.B. 08/15/1968   SEX: M
+ADDR: 5898 Maple Hollow Rd, Millbrook, MD 20990   TEL: 301-555-0177
+
+EXAM: Chest X-ray, PA and lateral
+DATE: 11/29/2025
+INDICATION: urinary tract infection
+
+FINDINGS: See impression.
+
+IMPRESSION: No acute cardiopulmonary process.
+
+Read by: Dr. Joanna Kerr

@@ -1,0 +1,13 @@
+St. Aldric Medical Center
+Patient: Leila Bianchi    DOB: June 24, 1975    MRN: 47196569
+Phone: (703) 555-0104
+
+EXAM: Chest X-ray, PA and lateral
+DATE: November 21, 2025
+INDICATION: urinary tract infection
+
+FINDINGS: See impression.
+
+IMPRESSION: No acute cardiopulmonary process.
+
+Read by: Dr. Samuel Achebe
