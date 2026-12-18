@@ -43,21 +43,30 @@ class Extraction:
 
 # ------------------------------------------------------------------------------------------------ vocabularies
 _DRUGS = drug_aliases()
-_DRUG_RX = re.compile(r"(?<![a-z])(" + "|".join(re.escape(k) for k in sorted(_DRUGS, key=len, reverse=True)) + r")(?![a-z])",
-                      re.IGNORECASE)
+_DRUG_RX = re.compile(
+    r"(?<![a-z])(" + "|".join(re.escape(k) for k in sorted(_DRUGS, key=len, reverse=True)) + r")(?![a-z])", re.IGNORECASE
+)
 _CONDS = condition_aliases()
 # Short aliases (af, cap, gad…) only count in problem-list context, never in free text.
 _SHORT = {k for k in _CONDS if len(k) <= 4}
-_COND_RX = re.compile(r"(?<![a-z\-])(" + "|".join(re.escape(k) for k in sorted(_CONDS, key=len, reverse=True)) + r")(?![a-z\-])",
-                      re.IGNORECASE)
+_COND_RX = re.compile(
+    r"(?<![a-z\-])(" + "|".join(re.escape(k) for k in sorted(_CONDS, key=len, reverse=True)) + r")(?![a-z\-])", re.IGNORECASE
+)
 _LABS = lab_aliases()
-_ALLERGEN_WORDS = sorted({w for ws in ALLERGY_CLASSES.values() for w in ws} | set(OTHER_ALLERGENS)
-                         | {"latex", "shellfish", "peanuts", "bee stings", "iodinated contrast", "eggs"}, key=len, reverse=True)
+_ALLERGEN_WORDS = sorted(
+    {w for ws in ALLERGY_CLASSES.values() for w in ws}
+    | set(OTHER_ALLERGENS)
+    | {"latex", "shellfish", "peanuts", "bee stings", "iodinated contrast", "eggs"},
+    key=len,
+    reverse=True,
+)
 _ALLERGEN_RX = re.compile(r"(?<![a-z])(" + "|".join(re.escape(w) for w in _ALLERGEN_WORDS) + r")(?![a-z])", re.IGNORECASE)
 
 MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
-_DATE_RX = re.compile(rf"\b(?:({MONTHS})\s+(\d{{1,2}}),\s*(\d{{4}})|(\d{{1,2}})/(\d{{1,2}})/(\d{{4}})|(\d{{4}})-(\d{{2}})-(\d{{2}}))\b",
-                      re.IGNORECASE)
+_DATE_RX = re.compile(
+    rf"\b(?:({MONTHS})\s+(\d{{1,2}}),\s*(\d{{4}})|(\d{{1,2}})/(\d{{1,2}})/(\d{{4}})|(\d{{4}})-(\d{{2}})-(\d{{2}}))\b",
+    re.IGNORECASE,
+)
 
 
 def parse_date(text: str) -> str | None:
@@ -111,7 +120,7 @@ def document_date(kind: str, text: str, doc: ReadDocument) -> str | None:
     for label in DATE_LABELS.get(kind, []):
         m = re.search(label + r"[^\n]*", text, re.IGNORECASE | re.M)
         if m:
-            found = parse_date(text[m.start():m.start() + 120])
+            found = parse_date(text[m.start() : m.start() + 120])
             if found:
                 return found
     return parse_date(text)
@@ -154,10 +163,14 @@ _START_LINE = re.compile(r"^\s*(?:new:|\+\s|-?\s*start\b|initiated\b)|\(new\)", 
 _CHANGE_LINE = re.compile(r"^\s*(?:changed:|~\s)|\bincreased\b|\bdecreased\b|\bnow\s+\d", re.IGNORECASE)
 _ALLERGY_LINE = re.compile(r"^\s*(?:allergies|allergy|nkda)\b", re.IGNORECASE)
 _EVENT_SECTION = re.compile(r"^\s*(?:medication changes|changes this admission|plan|a/p:)", re.IGNORECASE)
-_LIST_SECTION = re.compile(r"^\s*(?:medications|current meds|discharge med|discharge medications|current medications|meds:)",
-                           re.IGNORECASE)
-_OTHER_SECTION = re.compile(r"^\s*(?:subjective|objective|assessment|allergies|follow-up|hospital course|reason for|"
-                            r"f/u:|s:|o:|brief hospital course|principal dx|impression|findings)", re.IGNORECASE)
+_LIST_SECTION = re.compile(
+    r"^\s*(?:medications|current meds|discharge med|discharge medications|current medications|meds:)", re.IGNORECASE
+)
+_OTHER_SECTION = re.compile(
+    r"^\s*(?:subjective|objective|assessment|allergies|follow-up|hospital course|reason for|"
+    r"f/u:|s:|o:|brief hospital course|principal dx|impression|findings)",
+    re.IGNORECASE,
+)
 
 
 def _lines(text: str) -> list[tuple[int, str]]:
@@ -174,21 +187,35 @@ def _med_from_segment(seg: str, base: int, page: int, fuzzy: bool = False) -> li
     if not hits and fuzzy:
         hits = _fuzzy_drugs(seg)
     # "BRAND (generic)": one mention, spanning both names
-    keep: list[list] = []
+    keep: list[list[Any]] = []
     for st, en, drug in hits:
         if keep and keep[-1][2] == drug and st - keep[-1][1] < 4:
-            keep[-1][1] = en + (1 if seg[en:en + 1] == ")" else 0)
+            keep[-1][1] = en + (1 if seg[en : en + 1] == ")" else 0)
             continue
         keep.append([st, en, drug])
     for i, (st, en, drug) in enumerate(keep):
-        tail = seg[en: keep[i + 1][0] if i + 1 < len(keep) else len(seg)]
+        tail = seg[en : keep[i + 1][0] if i + 1 < len(keep) else len(seg)]
         sm = STRENGTH.search(tail[:40])
         strength = normalise_strength(sm.group(0)) if sm else None
-        sig = parse_sig(tail[sm.end():] if sm else tail)
+        sig = parse_sig(tail[sm.end() :] if sm else tail)
         end = en + len(tail)
-        facts.append(Fact("medication", {"drug": drug, "strength": strength, "dose": sig.dose, "route": sig.route,
-                                         "frequency": sig.frequency, "prn": sig.prn},
-                          page, base + st, base + end, seg[st:end].strip()))
+        facts.append(
+            Fact(
+                "medication",
+                {
+                    "drug": drug,
+                    "strength": strength,
+                    "dose": sig.dose,
+                    "route": sig.route,
+                    "frequency": sig.frequency,
+                    "prn": sig.prn,
+                },
+                page,
+                base + st,
+                base + end,
+                seg[st:end].strip(),
+            )
+        )
     return facts
 
 
@@ -233,7 +260,7 @@ def medications(kind: str, page_no: int, text: str, fuzzy: bool = False) -> tupl
         low = ln.strip().lower()
         if not low:
             continue
-        if _ALLERGY_LINE.match(ln) or section == "allergies" and not _LIST_SECTION.match(ln):
+        if _ALLERGY_LINE.match(ln) or (section == "allergies" and not _LIST_SECTION.match(ln)):
             if _ALLERGY_LINE.match(ln) and ":" not in ln and len(low) < 15:
                 section = "allergies"
             elif section == "allergies":
@@ -254,8 +281,11 @@ def medications(kind: str, page_no: int, text: str, fuzzy: bool = False) -> tupl
             continue
         if not _DRUG_RX.search(ln) and not (fuzzy and _fuzzy_drugs(ln)):
             continue
-        is_event = section == "events" or (kind != "fhir_bundle" and (
-            _STOP_LINE.search(ln) or _START_LINE.search(ln) or _CHANGE_LINE.search(ln)) and section != "list")
+        is_event = section == "events" or (
+            kind != "fhir_bundle"
+            and (_STOP_LINE.search(ln) or _START_LINE.search(ln) or _CHANGE_LINE.search(ln))
+            and section != "list"
+        )
         segs = [(0, ln)]
         if ";" in ln:  # prose lists: "Current medications: A 10 mg daily; B 5 mg twice daily."
             segs, off = [], 0
@@ -281,8 +311,15 @@ def medications(kind: str, page_no: int, text: str, fuzzy: bool = False) -> tupl
             meds += [f for f in found if f.value["status"] == "active"]
             continue
         if is_event:
-            ev = ("stopped" if _STOP_LINE.search(ln) else "started" if _START_LINE.search(ln)
-                  else "changed" if _CHANGE_LINE.search(ln) else "mentioned")
+            ev = (
+                "stopped"
+                if _STOP_LINE.search(ln)
+                else "started"
+                if _START_LINE.search(ln)
+                else "changed"
+                if _CHANGE_LINE.search(ln)
+                else "mentioned"
+            )
             for f in found:
                 f.kind = "med_event"
                 f.value = {"drug": f.value["drug"], "strength": f.value["strength"], "event": ev}
@@ -302,7 +339,7 @@ def allergies(text: str, page_no: int) -> tuple[list[Fact], bool]:
             continue
         body_pos, body = pos, ln
         m = re.match(r"^\s*(?:allergies|allergy)\s*[:\-]?\s*", ln, re.IGNORECASE)
-        if m and not ln[m.end():].strip() and i + 1 < len(lines):  # header line, content on the next line
+        if m and not ln[m.end() :].strip() and i + 1 < len(lines):  # header line, content on the next line
             body_pos, body = lines[i + 1]
             m = None
         content_start = m.end() if m else 0
@@ -319,9 +356,16 @@ def allergies(text: str, page_no: int) -> tuple[list[Fact], bool]:
                 continue
             substance = am.group(1).lower()
             rm = re.search(r"\(([^)]+)\)", part)
-            out.append(Fact("allergy", {"substance": substance, "reaction": rm.group(1).lower() if rm else None},
-                            page_no, body_pos + content_start + part_m.start(), body_pos + content_start + part_m.end(),
-                            part))
+            out.append(
+                Fact(
+                    "allergy",
+                    {"substance": substance, "reaction": rm.group(1).lower() if rm else None},
+                    page_no,
+                    body_pos + content_start + part_m.start(),
+                    body_pos + content_start + part_m.end(),
+                    part,
+                )
+            )
     return out, nka
 
 
@@ -332,8 +376,9 @@ def conditions(kind: str, text: str, page_no: int) -> list[Fact]:
     for pos, ln in _lines(text):
         if _ALLERGY_LINE.match(ln) or re.match(r"^\s*(?:indication|exam|impression)", ln, re.IGNORECASE):
             continue
-        problem_context = bool(re.match(r"^\s*(?:-|#\d|\s+#\d|principal dx|admitted with|s:|pt here|.*presents for)", ln,
-                                        re.IGNORECASE)) or kind in ("referral_letter",)
+        problem_context = bool(
+            re.match(r"^\s*(?:-|#\d|\s+#\d|principal dx|admitted with|s:|pt here|.*presents for)", ln, re.IGNORECASE)
+        ) or kind in ("referral_letter",)
         med_line = bool(_DRUG_RX.search(ln) or STRENGTH.search(ln))
         for m in _COND_RX.finditer(ln):
             alias = m.group(1).lower()
@@ -343,8 +388,7 @@ def conditions(kind: str, text: str, page_no: int) -> list[Fact]:
             if c.name in seen:
                 continue
             seen.add(c.name)
-            out.append(Fact("condition", {"name": c.name, "icd10": c.icd10}, page_no, pos + m.start(), pos + m.end(),
-                            ln.strip()))
+            out.append(Fact("condition", {"name": c.name, "icd10": c.icd10}, page_no, pos + m.start(), pos + m.end(), ln.strip()))
     return out
 
 
@@ -386,8 +430,16 @@ def labs(text: str, page_no: int, when: str | None) -> list[Fact]:
         val: float | int = int(value) if value.is_integer() and "." not in raw else value
         flag = cells[header["flag"]].strip().upper() if "flag" in header and header["flag"] < len(cells) else ""
         computed = "H" if lab.high is not None and value > lab.high else "L" if lab.low is not None and value < lab.low else ""
-        out.append(Fact("lab", {"name": lab.name, "value": val, "unit": lab.unit, "flag": flag or computed, "date": when},
-                        page_no, pos, pos + len(ln), ln.replace("\t", "  ").strip()))
+        out.append(
+            Fact(
+                "lab",
+                {"name": lab.name, "value": val, "unit": lab.unit, "flag": flag or computed, "date": when},
+                page_no,
+                pos,
+                pos + len(ln),
+                ln.replace("\t", "  ").strip(),
+            )
+        )
     return out
 
 
@@ -395,7 +447,7 @@ def labs(text: str, page_no: int, when: str | None) -> list[Fact]:
 def other_facts(kind: str, text: str, page_no: int) -> list[Fact]:
     out: list[Fact] = []
 
-    def add(kind_: str, value: dict, m: re.Match[str]) -> None:
+    def add(kind_: str, value: dict[str, Any], m: re.Match[str]) -> None:
         out.append(Fact(kind_, value, page_no, m.start(), m.end(), m.group(0).strip()))
 
     m = re.search(r"(?:blood pressure|\bBP)\s*(\d{2,3}/\d{2,3})", text, re.IGNORECASE)
@@ -412,8 +464,14 @@ def other_facts(kind: str, text: str, page_no: int) -> list[Fact]:
         if m:
             reason = m.group(1).strip().lower()
             cm = _COND_RX.search(reason)
-            add("admission", {"reason": _CONDS[cm.group(1).lower()].name if cm else reason,
-                              "admitted": parse_date(text[max(0, text.lower().find("admi")):][:80])}, m)
+            add(
+                "admission",
+                {
+                    "reason": _CONDS[cm.group(1).lower()].name if cm else reason,
+                    "admitted": parse_date(text[max(0, text.lower().find("admi")) :][:80]),
+                },
+                m,
+            )
         m = re.search(r"(?:Attending physician:|ATTENDING)\s*((?:DR\.|Dr\.)\s*[A-Za-z .'\-]+?)(?:\n|$)", text)
         if m:
             add("prescriber", {"role": "attending", "name": _title_name(m.group(1))}, m)
@@ -421,18 +479,33 @@ def other_facts(kind: str, text: str, page_no: int) -> list[Fact]:
         e = re.search(r"EXAM:\s*([^\n]+)", text)
         i = re.search(r"IMPRESSION:\s*([^\n]+)", text)
         if e and i:
-            out.append(Fact("imaging", {"exam": e.group(1).strip(), "impression": i.group(1).strip()}, page_no, i.start(),
-                            i.end(), i.group(0).strip()))
+            out.append(
+                Fact(
+                    "imaging",
+                    {"exam": e.group(1).strip(), "impression": i.group(1).strip()},
+                    page_no,
+                    i.start(),
+                    i.end(),
+                    i.group(0).strip(),
+                )
+            )
     if kind == "prescription":
         m = re.search(r"(Dr\.?\s*[A-Z][a-z]+(?:\s*[A-Z][a-z]+)+)", text)
         if m:
-            add("prescriber", {"role": "prescriber",
-                               "name": _title_name(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m.group(1)))}, m)
+            add("prescriber", {"role": "prescriber", "name": _title_name(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m.group(1)))}, m)
         # an Rx line with no medicine we can read must go to a person, never be guessed
         for rm in re.finditer(r"^\s*Rx\b[ \t]*([^\n]*)", text, re.M):
             if not _DRUG_RX.search(rm.group(1)) and not _fuzzy_drugs(rm.group(1)):
-                out.append(Fact("needs_review", {"reason": "medication line could not be read", "text": rm.group(1).strip()},
-                                page_no, rm.start(), rm.end(), rm.group(0).strip()))
+                out.append(
+                    Fact(
+                        "needs_review",
+                        {"reason": "medication line could not be read", "text": rm.group(1).strip()},
+                        page_no,
+                        rm.start(),
+                        rm.end(),
+                        rm.group(0).strip(),
+                    )
+                )
     if kind == "progress_note":
         m = re.search(r"(?:Provider:|ATTENDING:)\s*(Dr\.\s*[A-Za-z .'\-]+?)(?:\n|$)", text)
         if m:

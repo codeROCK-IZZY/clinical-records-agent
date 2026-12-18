@@ -1,0 +1,52 @@
+{
+ "split": "test",
+ "documents": 177,
+ "patients": 24,
+ "patient_matching": {
+  "correct": 177,
+  "mrn": 159,
+  "name_dob": 18
+ },
+ "current_medications": {
+  "current_drug": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 89,
+   "fp": 0,
+   "fn": 0
+  },
+  "current_strength": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 89,
+   "fp": 0,
+   "fn": 0
+  },
+  "current_full": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 89,
+   "fp": 0,
+   "fn": 0
+  }
+ },
+ "reconciliation": {
+  "planted_detected": "4/4",
+  "flags": 5,
+  "false_flags": 1
+ },
+ "safety": {
+  "planted_detected": "13/13",
+  "vs_rules_on_true_record": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 21,
+   "fp": 0,
+   "fn": 0
+  }
+ }
+}

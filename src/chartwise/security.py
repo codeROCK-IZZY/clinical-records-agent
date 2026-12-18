@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import base64
+import contextlib
 import hashlib
 import hmac
 import json
 import os
 import secrets
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -52,10 +53,8 @@ def _secret() -> bytes:
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(secrets.token_bytes(32))
-        try:
+        with contextlib.suppress(OSError):
             os.chmod(path, 0o600)
-        except OSError:
-            pass
     return path.read_bytes()
 
 
@@ -109,8 +108,9 @@ def can(store: Store, user: User, action: str, patient_id: str | None = None) ->
         return Decision(user.patient_id == patient_id, "own_record" if user.patient_id == patient_id else "not_assigned")
     if store.db.execute("SELECT 1 FROM assignments WHERE user_id = ? AND patient_id = ?", (user.id, patient_id)).fetchone():
         return Decision(True, "assigned")
-    row = store.db.execute("SELECT expires_at FROM break_glass WHERE user_id = ? AND patient_id = ? ORDER BY id DESC LIMIT 1",
-                           (user.id, patient_id)).fetchone()
+    row = store.db.execute(
+        "SELECT expires_at FROM break_glass WHERE user_id = ? AND patient_id = ? ORDER BY id DESC LIMIT 1", (user.id, patient_id)
+    ).fetchone()
     if row and row["expires_at"] > _now():
         return Decision(True, "break_glass", break_glass=True)
     return Decision(False, "not_assigned")
@@ -122,8 +122,10 @@ def readable_patients(store: Store, user: User) -> list[str]:
     if user.role not in ("clinician", "nurse"):
         return []
     ids = {r["patient_id"] for r in store.db.execute("SELECT patient_id FROM assignments WHERE user_id = ?", (user.id,))}
-    ids |= {r["patient_id"] for r in store.db.execute("SELECT patient_id FROM break_glass WHERE user_id = ? AND expires_at > ?",
-                                                      (user.id, _now()))}
+    ids |= {
+        r["patient_id"]
+        for r in store.db.execute("SELECT patient_id FROM break_glass WHERE user_id = ? AND expires_at > ?", (user.id, _now()))
+    }
     return sorted(ids)
 
 
@@ -135,16 +137,18 @@ def break_glass(store: Store, user: User, patient_id: str, reason: str, hours: i
         return Decision(False, "reason_required")
     if store.patient(patient_id) is None:
         return Decision(False, "unknown_patient")
-    expires = (datetime.now(timezone.utc) + timedelta(hours=hours)).isoformat(timespec="seconds")
+    expires = (datetime.now(UTC) + timedelta(hours=hours)).isoformat(timespec="seconds")
     with store.tx() as db:
-        db.execute("INSERT INTO break_glass (user_id, patient_id, reason, granted_at, expires_at) VALUES (?,?,?,?,?)",
-                   (user.id, patient_id, reason.strip(), _now(), expires))
+        db.execute(
+            "INSERT INTO break_glass (user_id, patient_id, reason, granted_at, expires_at) VALUES (?,?,?,?,?)",
+            (user.id, patient_id, reason.strip(), _now(), expires),
+        )
     audit(store, user, "break_glass", patient_id, {"reason": reason.strip(), "expires_at": expires})
     return Decision(True, "break_glass", break_glass=True)
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 # ----------------------------------------------------------------------------------------------- audit log
@@ -154,12 +158,19 @@ def audit(store: Store, user: User | None, action: str, patient_id: str | None, 
     with store.tx() as db:
         prev = db.execute("SELECT hash FROM audit ORDER BY id DESC LIMIT 1").fetchone()
         prev_hash = prev["hash"] if prev else "0" * 64
-        entry = {"ts": _now(), "user_id": user.id if user else "system", "role": user.role if user else "system",
-                 "action": action, "patient_id": patient_id, "detail": detail}
+        entry = {
+            "ts": _now(),
+            "user_id": user.id if user else "system",
+            "role": user.role if user else "system",
+            "action": action,
+            "patient_id": patient_id,
+            "detail": detail,
+        }
         h = hashlib.sha256((prev_hash + json.dumps(entry, sort_keys=True)).encode()).hexdigest()
-        db.execute("INSERT INTO audit (ts, user_id, role, action, patient_id, detail, prev, hash) VALUES (?,?,?,?,?,?,?,?)",
-                   (entry["ts"], entry["user_id"], entry["role"], action, patient_id, json.dumps(detail, sort_keys=True),
-                    prev_hash, h))
+        db.execute(
+            "INSERT INTO audit (ts, user_id, role, action, patient_id, detail, prev, hash) VALUES (?,?,?,?,?,?,?,?)",
+            (entry["ts"], entry["user_id"], entry["role"], action, patient_id, json.dumps(detail, sort_keys=True), prev_hash, h),
+        )
     return h
 
 
@@ -167,8 +178,14 @@ def verify_audit(store: Store) -> tuple[bool, int | None]:
     """(intact, first broken entry id)."""
     prev_hash = "0" * 64
     for r in store.db.execute("SELECT * FROM audit ORDER BY id"):
-        entry = {"ts": r["ts"], "user_id": r["user_id"], "role": r["role"], "action": r["action"],
-                 "patient_id": r["patient_id"], "detail": json.loads(r["detail"])}
+        entry = {
+            "ts": r["ts"],
+            "user_id": r["user_id"],
+            "role": r["role"],
+            "action": r["action"],
+            "patient_id": r["patient_id"],
+            "detail": json.loads(r["detail"]),
+        }
         expected = hashlib.sha256((prev_hash + json.dumps(entry, sort_keys=True)).encode()).hexdigest()
         if r["prev"] != prev_hash or r["hash"] != expected:
             return False, int(r["id"])

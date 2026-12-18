@@ -18,14 +18,14 @@ import json
 import random
 import shutil
 import sys
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from chartwise.knowledge import DRUG_BY_NAME, LAB_BY_NAME, CONDITIONS, Condition  # noqa: E402
+from chartwise.knowledge import CONDITIONS, DRUG_BY_NAME, LAB_BY_NAME  # noqa: E402
 
 OUT = ROOT / "data" / "corpus"
 FONTS = Path("C:/Windows/Fonts")
@@ -167,7 +167,7 @@ def fmt_date(d: date, family: str) -> str:
 
 
 def sig_text(m: Med | tuple, family: str, rng: random.Random) -> str:
-    drug, strength, dose, route, freq, prn = (m.drug, m.strength, m.dose, m.route, m.frequency, m.prn) if isinstance(m, Med) else m
+    _drug, _strength, dose, route, freq, _prn = (m.drug, m.strength, m.dose, m.route, m.frequency, m.prn) if isinstance(m, Med) else m
     if family == "A":
         return f"take {dose} {ROUTE_A[route]} {FREQ_A[freq]}"
     d = dose.replace(" tablet", " tab").replace(" capsule", " cap").replace(" puffs", " puffs").replace(" puff", " puff")
@@ -249,7 +249,7 @@ class Builder:
 
     # ------------------------------------------------------------------ story
     def build_patient(self, n: int) -> None:
-        r, fam = self.rng, self.family
+        r, _fam = self.rng, self.family
         p = self.make_patient(n)
         meds: dict[str, Med] = {}
         labs: list[dict] = []
@@ -400,7 +400,7 @@ class Builder:
                 planted["stale_list"] = {"drug": m.drug, "kind": "listed but stopped"}
             else:
                 m = changed_meds[0]
-                old = [h for h in m.history if h["event"] == "changed"][0]["from"]
+                old = next(h for h in m.history if h["event"] == "changed")["from"]
                 for s in snapshot:
                     if s["drug"] == m.drug:
                         s["strength"] = old
@@ -478,7 +478,7 @@ class Builder:
                 table.append([disp, str(row["value"]), rng, lab.unit, row["flag"]])
         did = self.add_doc(p, "lab_report", "pdf", when, {"labs": rows}, self.phi_of(p))
         title = "Laboratory Report" if fam == "A" else "FINAL RESULTS"
-        self.pdf(did, header + [f"Collected: {fmt_date(when, fam)}", "Ordering provider: " + p.pcp], title, table=table)
+        self.pdf(did, [*header, f"Collected: {fmt_date(when, fam)}", "Ordering provider: " + p.pcp], title, table=table)
 
     def prescription(self, p: Patient, when: date, prescriber: str, m: Med) -> None:
         r, fam = self.rng, self.family
@@ -675,11 +675,12 @@ class Builder:
         self.path(did).write_text(text + "\n", encoding="utf-8", newline="\n")
 
     def pdf(self, did: str, lines: list[str], title: str, table: list[list[str]] | None = None) -> None:
+        from xml.sax.saxutils import escape
+
         from reportlab.lib import colors
         from reportlab.lib.pagesizes import LETTER
         from reportlab.lib.styles import getSampleStyleSheet
         from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-        from xml.sax.saxutils import escape
 
         styles = getSampleStyleSheet()
         story = [Paragraph(escape(title), styles["Title"])]

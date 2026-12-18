@@ -27,16 +27,17 @@ def run(split: str) -> dict:
         masked = Masker({"name": p["name"], "dob": p["dob"], "mrn": p["mrn"]}).mask(text)
         docs += 1
         for phi in d["phi"] + [p["phi"][-1]]:  # the last patient-level identifier is the emergency contact
+
             def present(needle: str, hay: str) -> bool:
-                return re.search(rf"(?<![a-z0-9]){re.escape(needle.lower())}(?![a-z0-9])", hay.lower()) is not None \
-                    or (len(needle) >= 4 and needle.isalpha() and needle.lower() in hay.lower())
+                return re.search(rf"(?<![a-z0-9]){re.escape(needle.lower())}(?![a-z0-9])", hay.lower()) is not None or (
+                    len(needle) >= 4 and needle.isalpha() and needle.lower() in hay.lower()
+                )
 
             if phi and present(phi, text):
                 checked += 1
                 if present(phi, masked):
                     leaks.append(f"{did}: '{phi}' survived masking")
-    return {"split": split, "documents": docs, "identifiers_present": checked, "identifiers_leaked": len(leaks),
-            "leaks": leaks}
+    return {"split": split, "documents": docs, "identifiers_present": checked, "identifiers_leaked": len(leaks), "leaks": leaks}
 
 
 if __name__ == "__main__":

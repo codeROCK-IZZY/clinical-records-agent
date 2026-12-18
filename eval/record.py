@@ -24,8 +24,10 @@ from chartwise.store import Store  # noqa: E402
 
 def alerts_from_truth(p: dict) -> set[tuple[str, tuple[str, ...]]]:
     """The alerts the rules should raise if extraction were perfect (truth list + truth allergies + truth labs)."""
-    meds = [MedStatus(m["drug"], "active", m["strength"], m["dose"], m["route"], m["frequency"], m["prn"], None, None)
-            for m in p["current_medications"]]
+    meds = [
+        MedStatus(m["drug"], "active", m["strength"], m["dose"], m["route"], m["frequency"], m["prn"], None, None)
+        for m in p["current_medications"]
+    ]
     allergies = [{"value": a, "doc_id": "", "doc_kind": "", "doc_date": None, "page": 1, "quote": ""} for a in p["allergies"]]
     labs = [{"value": x, "doc_id": "", "doc_kind": "", "doc_date": x["date"], "page": 1, "quote": ""} for x in p["labs"]]
     return {(a.kind, tuple(sorted(a.drugs))) for a in record.safety(meds, allergies, labs)}
@@ -33,7 +35,7 @@ def alerts_from_truth(p: dict) -> set[tuple[str, tuple[str, ...]]]:
 
 def run(split: str, db: Path | None = None, rebuild: bool = True) -> dict:
     labels = json.loads((ROOT / "data" / "corpus" / split / "labels.json").read_text(encoding="utf-8"))
-    db = db or ROOT / "var" / f"{split}.sqlite"
+    db = db or ROOT / "var" / f"eval-{split}.sqlite"
     store = build(split, db, progress=False) if rebuild or not db.exists() else Store(db)
     # patient matching
     rows = {r["id"]: dict(r) for r in store.db.execute("SELECT id, patient_id, match_method, status FROM documents")}
@@ -51,10 +53,13 @@ def run(split: str, db: Path | None = None, rebuild: bool = True) -> dict:
         meds = record.medications(facts)
         current = record.current_medications(meds)
         gold = p["current_medications"]
-        keys = {"current_drug": lambda m: m["drug"] if isinstance(m, dict) else m.drug,
-                "current_strength": lambda m: (m["drug"], m["strength"]) if isinstance(m, dict) else (m.drug, m.strength),
-                "current_full": lambda m: (m["drug"], m["strength"], m["frequency"]) if isinstance(m, dict)
-                else (m.drug, m.strength, m.frequency)}
+        keys = {
+            "current_drug": lambda m: m["drug"] if isinstance(m, dict) else m.drug,
+            "current_strength": lambda m: (m["drug"], m["strength"]) if isinstance(m, dict) else (m.drug, m.strength),
+            "current_full": lambda m: (
+                (m["drug"], m["strength"], m["frequency"]) if isinstance(m, dict) else (m.drug, m.strength, m.frequency)
+            ),
+        }
         for k, fn in keys.items():
             g, c = Counter(fn(m) for m in gold), Counter(fn(m) for m in current)
             acc[k]["tp"] += sum((g & c).values())
@@ -91,26 +96,37 @@ def run(split: str, db: Path | None = None, rebuild: bool = True) -> dict:
         saf["fn"] += len(truth - got)
         if got != truth:
             errors.append(f"{pid} alerts extra {got - truth} missing {truth - got}")
-        for kind, val in (("interaction", p["planted"]["interaction"]), ("allergy_conflict", p["planted"]["allergy_conflict"]),
-                          ("duplicate_therapy", p["planted"]["duplicate"])):
+        for kind, val in (
+            ("interaction", p["planted"]["interaction"]),
+            ("allergy_conflict", p["planted"]["allergy_conflict"]),
+            ("duplicate_therapy", p["planted"]["duplicate"]),
+        ):
             active = {m["drug"] for m in p["current_medications"]}
             if not val or not (set(val) <= active or (kind == "allergy_conflict" and val[0] in active)):
                 continue  # the planted pair was later stopped: nothing to alert on now
             saf["planted"] += 1
             drugs = set(val)
-            found = any(a.kind == kind and (drugs <= set(a.drugs) or (kind == "allergy_conflict" and val[0] in a.drugs))
-                        for a in alerts)
+            found = any(
+                a.kind == kind and (drugs <= set(a.drugs) or (kind == "allergy_conflict" and val[0] in a.drugs)) for a in alerts
+            )
             saf["planted_found"] += found
             if not found:
                 errors.append(f"{pid} planted {kind} {val} not raised")
     report = {
-        "split": split, "documents": len(labels["documents"]), "patients": len(labels["patients"]),
+        "split": split,
+        "documents": len(labels["documents"]),
+        "patients": len(labels["patients"]),
         "patient_matching": dict(matched),
         "current_medications": {k: f1(**v) for k, v in acc.items()},
-        "reconciliation": {"planted_detected": f"{rec['planted_found']}/{rec['planted']}",
-                           "flags": rec["flagged"], "false_flags": rec["false"]},
-        "safety": {"planted_detected": f"{saf['planted_found']}/{saf['planted']}",
-                   "vs_rules_on_true_record": f1(saf["tp"], saf["fp"], saf["fn"])},
+        "reconciliation": {
+            "planted_detected": f"{rec['planted_found']}/{rec['planted']}",
+            "flags": rec["flagged"],
+            "false_flags": rec["false"],
+        },
+        "safety": {
+            "planted_detected": f"{saf['planted_found']}/{saf['planted']}",
+            "vs_rules_on_true_record": f1(saf["tp"], saf["fp"], saf["fn"]),
+        },
         "errors": errors,
     }
     return report

@@ -12,32 +12,41 @@ from __future__ import annotations
 
 import re
 from datetime import date
+from typing import Any
 
 PHONE = re.compile(r"(?:\(\d{3}\)\s*|\b\d{3}[-.\s])\d{3}[-.\s]\d{4}\b|\b555-01\d{2}\b")
 EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
 SSN = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
-ADDRESS = re.compile(r"\b\d{1,5}\s+(?:[A-Z][a-z]+\s+){1,3}(?:Rd|Road|Ln|Lane|Ct|Court|Dr|Drive|Ave|Avenue|St|Street|Way|Blvd|"
-                     r"Pl|Place|Ter|Terrace)\b\.?(?:,\s*[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)?(?:,\s*[A-Z]{2})?(?:\s+\d{5})?")
+ADDRESS = re.compile(
+    r"\b\d{1,5}\s+(?:[A-Z][a-z]+\s+){1,3}(?:Rd|Road|Ln|Lane|Ct|Court|Dr|Drive|Ave|Avenue|St|Street|Way|Blvd|"
+    r"Pl|Place|Ter|Terrace)\b\.?(?:,\s*[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)?(?:,\s*[A-Z]{2})?(?:\s+\d{5})?"
+)
 MRN = re.compile(r"(MRN[#:\s]*\s*)(\d{6,10})", re.IGNORECASE)
 CONTACT = re.compile(r"(Emergency contact:\s*)([A-Z][a-z]+(?:\s+[A-Z][a-z'\-]+){1,2})")
 
 
 def dob_forms(dob: str) -> list[str]:
     d = date.fromisoformat(dob)
-    return [dob, d.strftime("%m/%d/%Y"), d.strftime("%B %d, %Y").replace(" 0", " "), d.strftime("%B %d, %Y"),
-            f"{d.month}/{d.day}/{d.year}", d.strftime("%d %B %Y"), d.strftime("%b %d, %Y").replace(" 0", " ")]
+    return [
+        dob,
+        d.strftime("%m/%d/%Y"),
+        d.strftime("%B %d, %Y").replace(" 0", " "),
+        d.strftime("%B %d, %Y"),
+        f"{d.month}/{d.day}/{d.year}",
+        d.strftime("%d %B %Y"),
+        d.strftime("%b %d, %Y").replace(" 0", " "),
+    ]
 
 
 class Masker:
     """Built for one patient's context. mask() and unmask() are inverses for the placeholders it creates."""
 
-    def __init__(self, patient: dict) -> None:
+    def __init__(self, patient: dict[str, Any]) -> None:
         self.patient = patient
         name = patient["name"].strip()
         parts = name.split()
         first, last = parts[0], parts[-1]
-        self._names = sorted({name, f"{last}, {first}", f"{last.upper()}, {first.upper()}", last, first}, key=len,
-                             reverse=True)
+        self._names = sorted({name, f"{last}, {first}", f"{last.upper()}, {first.upper()}", last, first}, key=len, reverse=True)
         self._parts = [x for x in {first, last} if len(x) >= 5]
         self._dobs = dob_forms(patient["dob"]) if patient.get("dob") else []
         self._mrn = patient.get("mrn")

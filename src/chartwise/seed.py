@@ -6,6 +6,7 @@ python -m chartwise.seed dev var/dev.sqlite
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEMO_PASSWORD = "chartwise-demo"  # demo accounts only; printed on the sign-in page of the local demo
 
 
-def build(split: str, db_path: str | Path, progress: bool = True) -> Store:
+def build(split: str, db_path: str | Path, progress: bool = True, only: set[str] | None = None) -> Store:
     db_path = Path(db_path)
     if db_path.exists():
         db_path.unlink()
@@ -28,7 +29,7 @@ def build(split: str, db_path: str | Path, progress: bool = True) -> Store:
     store = Store(db_path)
     corpus = ROOT / "data" / "corpus" / split
     labels = json.loads((corpus / "labels.json").read_text(encoding="utf-8"))
-    pids = sorted(labels["patients"])
+    pids = sorted(p for p in labels["patients"] if only is None or p in only)
     for pid in pids:
         p = labels["patients"][pid]
         store.add_patient(pid, p["name"], p["dob"], p["mrn"], p["sex"])
@@ -43,14 +44,21 @@ def build(split: str, db_path: str | Path, progress: bool = True) -> Store:
     ]
     with store.tx() as db:
         for uid, display, role, patient_id, assigned in accounts:
-            db.execute("INSERT INTO users (id, display, role, password, patient_id) VALUES (?,?,?,?,?)",
-                       (uid, display, role, hash_password(DEMO_PASSWORD), patient_id))
+            db.execute(
+                "INSERT INTO users (id, display, role, password, patient_id) VALUES (?,?,?,?,?)",
+                (uid, display, role, hash_password(DEMO_PASSWORD), patient_id),
+            )
             for a in assigned:
                 db.execute("INSERT INTO assignments VALUES (?,?)", (uid, a))
-    for i, (did, d) in enumerate(sorted(labels["documents"].items())):
-        store.add_document((corpus / d["file"]).read_bytes(), Path(d["file"]).name, "import", doc_id=did)
+    files = ROOT / "var" / "files"
+    files.mkdir(parents=True, exist_ok=True)
+    docs = [(did, d) for did, d in sorted(labels["documents"].items()) if d["patient"] in pids]
+    for i, (did, d) in enumerate(docs):
+        data = (corpus / d["file"]).read_bytes()
+        store.add_document(data, Path(d["file"]).name, "import", doc_id=did)
+        (files / hashlib.sha256(data).hexdigest()).write_bytes(data)  # the original, for "open source document"
         if progress and (i + 1) % 40 == 0:
-            print(f"  {i + 1}/{len(labels['documents'])} documents", flush=True)
+            print(f"  {i + 1}/{len(docs)} documents", flush=True)
     return store
 
 

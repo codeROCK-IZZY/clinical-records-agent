@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import io
-import re
 import json
 import os
+import re
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -158,17 +158,21 @@ def _docx(data: bytes) -> list[Page]:
     return [Page(1, "\n".join(parts))]
 
 
-def _fhir_text(obj: dict) -> str:
+def _fhir_text(obj: dict[str, Any]) -> str:
     """Render FHIR resources as plain lines, so search, citations and the agent treat them like any document."""
     resources = [e.get("resource", {}) for e in obj.get("entry", [])] if obj.get("resourceType") == "Bundle" else [obj]
-    lines = [f"FHIR {obj.get('resourceType')} from {obj.get('meta', {}).get('source', 'unknown source')}"
-             + (f", {obj.get('timestamp', '')[:10]}" if obj.get("timestamp") else "")]
+    lines = [
+        f"FHIR {obj.get('resourceType')} from {obj.get('meta', {}).get('source', 'unknown source')}"
+        + (f", {obj.get('timestamp', '')[:10]}" if obj.get("timestamp") else "")
+    ]
     for r in resources:
         kind = r.get("resourceType")
         if kind == "Patient":
             name = (r.get("name") or [{}])[0]
-            lines.append(f"Patient: {' '.join(name.get('given', []))} {name.get('family', '')}; "
-                         f"MRN {(r.get('identifier') or [{}])[0].get('value', '')}; DOB {r.get('birthDate', '')}")
+            lines.append(
+                f"Patient: {' '.join(name.get('given', []))} {name.get('family', '')}; "
+                f"MRN {(r.get('identifier') or [{}])[0].get('value', '')}; DOB {r.get('birthDate', '')}"
+            )
         elif kind == "MedicationStatement":
             med = r.get("medicationCodeableConcept", {}).get("text", "")
             lines.append(f"Medication ({r.get('status', 'unknown')}): {med}")
@@ -217,13 +221,13 @@ def ocr_image(data: bytes) -> tuple[str, float]:
     if res.txts is None or len(res.txts) == 0:
         return "", 0.0
     items = []
-    for txt, score, box in zip(res.txts, res.scores, res.boxes):
+    for txt, score, box in zip(res.txts, res.scores, res.boxes, strict=False):
         ys = [pt[1] for pt in box]
         xs = [pt[0] for pt in box]
         items.append((sum(ys) / len(ys), min(xs), max(ys) - min(ys), str(txt), float(score)))
     items.sort()
     # group boxes whose vertical centres are within half a line height into one line
-    lines: list[list[tuple]] = []
+    lines: list[list[tuple[Any, ...]]] = []
     for it in items:
         if lines and abs(lines[-1][0][0] - it[0]) < max(8.0, 0.5 * it[2]):
             lines[-1].append(it)
@@ -244,5 +248,4 @@ def normalise_ocr(text: str) -> str:
     folded = unicodedata.normalize("NFKD", text.translate(_LOOKALIKE))
     text = "".join(ch for ch in folded if not unicodedata.combining(ch))
     # letter O read inside a dose ("2OMG", "1O0 mg") is a zero
-    return re.sub(r"(?<=\d)[Oo](?=[\dOo]*\s*(?:mg|mcg|MG|MCG)\b)|(?<=\d)[Oo](?=[Oo]*(?:MG|MCG|mg|mcg))",
-                  "0", text)
+    return re.sub(r"(?<=\d)[Oo](?=[\dOo]*\s*(?:mg|mcg|MG|MCG)\b)|(?<=\d)[Oo](?=[Oo]*(?:MG|MCG|mg|mcg))", "0", text)

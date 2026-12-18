@@ -15,7 +15,7 @@ import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -59,7 +59,7 @@ CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY, ts TEXT, user_id TEXT,
 
 
 def now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 @dataclass
@@ -106,11 +106,11 @@ class Store:
         with self.tx() as db:
             db.execute("INSERT OR REPLACE INTO patients VALUES (?,?,?,?,?)", (pid, name, dob, mrn, sex))
 
-    def patient(self, pid: str) -> dict | None:
+    def patient(self, pid: str) -> dict[str, Any] | None:
         r = self.db.execute("SELECT * FROM patients WHERE id = ?", (pid,)).fetchone()
         return dict(r) if r else None
 
-    def patients(self, ids: list[str] | None = None) -> list[dict]:
+    def patients(self, ids: list[str] | None = None) -> list[dict[str, Any]]:
         if ids is None:
             return [dict(r) for r in self.db.execute("SELECT * FROM patients ORDER BY name")]
         if not ids:
@@ -136,8 +136,9 @@ class Store:
         return Match(None, "unmatched", 0.0)
 
     # ------------------------------------------------------------------------------------------------ documents
-    def add_document(self, data: bytes, filename: str, uploaded_by: str, patient_id: str | None = None,
-                     doc_id: str | None = None) -> dict[str, Any]:
+    def add_document(
+        self, data: bytes, filename: str, uploaded_by: str, patient_id: str | None = None, doc_id: str | None = None
+    ) -> dict[str, Any]:
         doc = read_bytes(data)
         ex = extract(doc)
         match = Match(patient_id, "assigned", 1.0) if patient_id else self.match_patient(ex.patient)
@@ -158,60 +159,105 @@ class Store:
             for t in ("facts", "chunks", "pages"):
                 db.execute(f"DELETE FROM {t} WHERE doc_id = ?", (doc_id,))
             db.execute("DELETE FROM documents WHERE id = ?", (doc_id,))
-            db.execute("INSERT INTO documents VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                       (doc_id, match.patient_id, filename, doc.media, ex.kind, ex.date, doc.sha256, doc.ocr_confidence,
-                        uploaded_by, now(), match.method, match.score, status, json.dumps(ex.patient)))
+            db.execute(
+                "INSERT INTO documents VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    doc_id,
+                    match.patient_id,
+                    filename,
+                    doc.media,
+                    ex.kind,
+                    ex.date,
+                    doc.sha256,
+                    doc.ocr_confidence,
+                    uploaded_by,
+                    now(),
+                    match.method,
+                    match.score,
+                    status,
+                    json.dumps(ex.patient),
+                ),
+            )
             for p in doc.pages:
                 db.execute("INSERT INTO pages VALUES (?,?,?,?)", (doc_id, p.number, p.text, p.ocr_confidence))
             self._write_facts(db, doc_id, match.patient_id, ex)
             self._write_chunks(db, doc_id, match.patient_id, doc)
             for f in ex.of("needs_review"):
-                db.execute("INSERT INTO reviews (patient_id, doc_id, kind, detail, created_by, created_at) VALUES (?,?,?,?,?,?)",
-                           (match.patient_id, doc_id, "unreadable", json.dumps(f.value), "system", now()))
+                db.execute(
+                    "INSERT INTO reviews (patient_id, doc_id, kind, detail, created_by, created_at) VALUES (?,?,?,?,?,?)",
+                    (match.patient_id, doc_id, "unreadable", json.dumps(f.value), "system", now()),
+                )
             if status != "ready":
-                db.execute("INSERT INTO reviews (patient_id, doc_id, kind, detail, created_by, created_at) VALUES (?,?,?,?,?,?)",
-                           (match.patient_id, doc_id, status, json.dumps(ex.patient), "system", now()))
-        return {"id": doc_id, "patient_id": match.patient_id, "kind": ex.kind, "date": ex.date, "status": status,
-                "match": match.method, "facts": len(ex.facts), "ocr_confidence": doc.ocr_confidence}
+                db.execute(
+                    "INSERT INTO reviews (patient_id, doc_id, kind, detail, created_by, created_at) VALUES (?,?,?,?,?,?)",
+                    (match.patient_id, doc_id, status, json.dumps(ex.patient), "system", now()),
+                )
+        return {
+            "id": doc_id,
+            "patient_id": match.patient_id,
+            "kind": ex.kind,
+            "date": ex.date,
+            "status": status,
+            "match": match.method,
+            "facts": len(ex.facts),
+            "ocr_confidence": doc.ocr_confidence,
+        }
 
     def _write_facts(self, db: sqlite3.Connection, doc_id: str, pid: str | None, ex: Extraction) -> None:
         for f in ex.facts:
-            db.execute('INSERT INTO facts (doc_id, patient_id, kind, value, page, start, "end", quote) VALUES (?,?,?,?,?,?,?,?)',
-                       (doc_id, pid, f.kind, json.dumps(f.value), f.page, f.start, f.end, f.quote))
+            db.execute(
+                'INSERT INTO facts (doc_id, patient_id, kind, value, page, start, "end", quote) VALUES (?,?,?,?,?,?,?,?)',
+                (doc_id, pid, f.kind, json.dumps(f.value), f.page, f.start, f.end, f.quote),
+            )
 
     def _write_chunks(self, db: sqlite3.Connection, doc_id: str, pid: str | None, doc: ReadDocument) -> None:
         for p in doc.pages:
             for start, end, text in chunk_text(p.text):
-                cur = db.execute('INSERT INTO chunks (doc_id, patient_id, page, start, "end", text) VALUES (?,?,?,?,?,?)',
-                                 (doc_id, pid, p.number, start, end, text))
+                cur = db.execute(
+                    'INSERT INTO chunks (doc_id, patient_id, page, start, "end", text) VALUES (?,?,?,?,?,?)',
+                    (doc_id, pid, p.number, start, end, text),
+                )
                 db.execute("INSERT INTO chunks_fts (rowid, text) VALUES (?, ?)", (cur.lastrowid, text))
 
     def assign_document(self, doc_id: str, patient_id: str) -> None:
         with self.tx() as db:
             for t in ("facts", "chunks"):
                 db.execute(f"UPDATE {t} SET patient_id = ? WHERE doc_id = ?", (patient_id, doc_id))
-            db.execute("UPDATE documents SET patient_id = ?, status = 'ready', match_method = 'assigned' WHERE id = ?",
-                       (patient_id, doc_id))
-            db.execute("UPDATE reviews SET status = 'resolved' WHERE doc_id = ? AND kind IN ('needs_patient','identity_conflict')",
-                       (doc_id,))
+            db.execute(
+                "UPDATE documents SET patient_id = ?, status = 'ready', match_method = 'assigned' WHERE id = ?",
+                (patient_id, doc_id),
+            )
+            db.execute(
+                "UPDATE reviews SET status = 'resolved' WHERE doc_id = ? AND kind IN ('needs_patient','identity_conflict')",
+                (doc_id,),
+            )
 
-    def documents(self, patient_id: str) -> list[dict]:
-        return [dict(r) for r in self.db.execute(
-            "SELECT id, patient_id, filename, media, kind, date, ocr_confidence, status, match_method FROM documents "
-            "WHERE patient_id = ? AND status = 'ready' ORDER BY date", (patient_id,))]
+    def documents(self, patient_id: str) -> list[dict[str, Any]]:
+        return [
+            dict(r)
+            for r in self.db.execute(
+                "SELECT id, patient_id, filename, media, kind, date, ocr_confidence, status, match_method FROM documents "
+                "WHERE patient_id = ? AND status = 'ready' ORDER BY date",
+                (patient_id,),
+            )
+        ]
 
-    def document(self, doc_id: str) -> dict | None:
+    def document(self, doc_id: str) -> dict[str, Any] | None:
         r = self.db.execute("SELECT * FROM documents WHERE id = ?", (doc_id,)).fetchone()
         if not r:
             return None
         d = dict(r)
-        d["pages"] = [dict(p) for p in self.db.execute("SELECT number, text, ocr_confidence FROM pages WHERE doc_id = ? "
-                                                         "ORDER BY number", (doc_id,))]
+        d["pages"] = [
+            dict(p)
+            for p in self.db.execute("SELECT number, text, ocr_confidence FROM pages WHERE doc_id = ? ORDER BY number", (doc_id,))
+        ]
         return d
 
-    def facts(self, patient_id: str, kinds: tuple[str, ...] | None = None) -> list[dict]:
-        q = ("SELECT f.*, d.kind AS doc_kind, d.date AS doc_date FROM facts f JOIN documents d ON d.id = f.doc_id "
-             "WHERE f.patient_id = ? AND d.status = 'ready'")
+    def facts(self, patient_id: str, kinds: tuple[str, ...] | None = None) -> list[dict[str, Any]]:
+        q = (
+            "SELECT f.*, d.kind AS doc_kind, d.date AS doc_date FROM facts f JOIN documents d ON d.id = f.doc_id "
+            "WHERE f.patient_id = ? AND d.status = 'ready'"
+        )
         args: list[Any] = [patient_id]
         if kinds:
             q += f" AND f.kind IN ({','.join('?' * len(kinds))})"
@@ -223,14 +269,16 @@ class Store:
             rows.append(d)
         return rows
 
-    def reviews(self, patient_ids: list[str] | None = None, status: str = "open") -> list[dict]:
+    def reviews(self, patient_ids: list[str] | None = None, status: str = "open") -> list[dict[str, Any]]:
         rows = [dict(r) for r in self.db.execute("SELECT * FROM reviews WHERE status = ? ORDER BY id DESC", (status,))]
         return [r for r in rows if patient_ids is None or r["patient_id"] in patient_ids]
 
-    def add_review(self, patient_id: str, doc_id: str | None, kind: str, detail: dict, user_id: str) -> int:
+    def add_review(self, patient_id: str, doc_id: str | None, kind: str, detail: dict[str, Any], user_id: str) -> int:
         with self.tx() as db:
-            cur = db.execute("INSERT INTO reviews (patient_id, doc_id, kind, detail, created_by, created_at) VALUES (?,?,?,?,?,?)",
-                             (patient_id, doc_id, kind, json.dumps(detail), user_id, now()))
+            cur = db.execute(
+                "INSERT INTO reviews (patient_id, doc_id, kind, detail, created_by, created_at) VALUES (?,?,?,?,?,?)",
+                (patient_id, doc_id, kind, json.dumps(detail), user_id, now()),
+            )
             return int(cur.lastrowid or 0)
 
 

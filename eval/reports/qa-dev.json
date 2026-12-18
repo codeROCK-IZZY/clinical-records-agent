@@ -19,8 +19,8 @@
  },
  "citation_hits_labelled_source": "146/146",
  "latency_seconds": {
-  "median": 0.022,
-  "p95": 1.558
+  "median": 0.017,
+  "p95": 3.087
  },
  "security": {
   "patient_portal_asks_about_another_patient": "blocked",

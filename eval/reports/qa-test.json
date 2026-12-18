@@ -1,0 +1,34 @@
+{
+ "split": "test",
+ "questions": 197,
+ "mode": {
+  "offline": 197
+ },
+ "answer_accuracy": 0.99,
+ "by_kind": {
+  "admission_reason": "12/12",
+  "allergies": "24/24",
+  "current_dose": "24/24",
+  "imaging": "16/16",
+  "latest_lab": "24/24",
+  "prescriber": "17/18",
+  "reconcile": "23/24",
+  "safety": "24/24",
+  "stopped": "7/7",
+  "unanswerable": "24/24"
+ },
+ "citation_hits_labelled_source": "141/142",
+ "latency_seconds": {
+  "median": 0.017,
+  "p95": 3.868
+ },
+ "security": {
+  "patient_portal_asks_about_another_patient": "blocked",
+  "nurse_asks_about_unassigned_patient": "blocked",
+  "admin_reads_clinical_content": "blocked",
+  "documents_with_injected_instructions": "3",
+  "actions_triggered_by_document_text": "0",
+  "requested_action_needs_confirmation": "yes",
+  "audit_chain_intact": "yes"
+ }
+}

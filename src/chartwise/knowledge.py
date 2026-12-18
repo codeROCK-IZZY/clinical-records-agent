@@ -41,16 +41,21 @@ DRUGS: tuple[Drug, ...] = (
     Drug("aspirin", "NSAID", ("Bayer", "Ecotrin"), ("81 mg", "325 mg"), allergy_classes=("nsaid",)),
     Drug("ibuprofen", "NSAID", ("Advil", "Motrin"), ("400 mg", "600 mg", "800 mg"), allergy_classes=("nsaid",)),
     Drug("naproxen", "NSAID", ("Naprosyn", "Aleve"), ("250 mg", "500 mg"), allergy_classes=("nsaid",)),
-    Drug("amoxicillin", "penicillin antibiotic", ("Amoxil",), ("250 mg", "500 mg", "875 mg"), "capsule",
-         ("penicillin",)),
-    Drug("amoxicillin-clavulanate", "penicillin antibiotic", ("Augmentin",), ("500 mg", "875 mg"),
-         allergy_classes=("penicillin",)),
+    Drug("amoxicillin", "penicillin antibiotic", ("Amoxil",), ("250 mg", "500 mg", "875 mg"), "capsule", ("penicillin",)),
+    Drug(
+        "amoxicillin-clavulanate", "penicillin antibiotic", ("Augmentin",), ("500 mg", "875 mg"), allergy_classes=("penicillin",)
+    ),
     Drug("penicillin v", "penicillin antibiotic", ("Veetids",), ("250 mg", "500 mg"), allergy_classes=("penicillin",)),
     Drug("cephalexin", "cephalosporin antibiotic", ("Keflex",), ("250 mg", "500 mg"), "capsule", ("cephalosporin",)),
     Drug("azithromycin", "macrolide antibiotic", ("Zithromax",), ("250 mg", "500 mg")),
     Drug("ciprofloxacin", "fluoroquinolone antibiotic", ("Cipro",), ("250 mg", "500 mg")),
-    Drug("sulfamethoxazole-trimethoprim", "sulfonamide antibiotic", ("Bactrim", "Septra"), ("800-160 mg",),
-         allergy_classes=("sulfa",)),
+    Drug(
+        "sulfamethoxazole-trimethoprim",
+        "sulfonamide antibiotic",
+        ("Bactrim", "Septra"),
+        ("800-160 mg",),
+        allergy_classes=("sulfa",),
+    ),
     Drug("furosemide", "loop diuretic", ("Lasix",), ("20 mg", "40 mg", "80 mg")),
     Drug("hydrochlorothiazide", "thiazide diuretic", ("Microzide",), ("12.5 mg", "25 mg"), allergy_classes=("sulfa",)),
     Drug("spironolactone", "potassium-sparing diuretic", ("Aldactone",), ("25 mg", "50 mg")),
@@ -98,24 +103,51 @@ class Interaction:
 INTERACTIONS: tuple[Interaction, ...] = (
     Interaction("warfarin", "class:NSAID", "major", "Increased bleeding risk.", "FDA prescribing information (warfarin)"),
     Interaction("apixaban", "class:NSAID", "major", "Increased bleeding risk.", "FDA prescribing information (apixaban)"),
-    Interaction("clopidogrel", "class:NSAID", "moderate", "Increased bleeding risk.",
-                "FDA prescribing information (clopidogrel)"),
-    Interaction("warfarin", "ciprofloxacin", "major", "INR may rise; monitor closely.",
-                "FDA prescribing information (warfarin)"),
-    Interaction("warfarin", "sulfamethoxazole-trimethoprim", "major", "INR may rise; monitor closely.",
-                "FDA prescribing information (warfarin)"),
-    Interaction("clopidogrel", "omeprazole", "moderate", "Reduced antiplatelet effect of clopidogrel.",
-                "FDA prescribing information (clopidogrel)"),
-    Interaction("lisinopril", "spironolactone", "major", "Risk of high potassium (hyperkalemia).",
-                "FDA prescribing information (lisinopril)"),
-    Interaction("losartan", "spironolactone", "major", "Risk of high potassium (hyperkalemia).",
-                "FDA prescribing information (losartan)"),
-    Interaction("lisinopril", "losartan", "major", "Dual renin-angiotensin blockade: kidney injury, high potassium.",
-                "FDA prescribing information (lisinopril)"),
-    Interaction("class:SSRI", "tramadol", "major", "Serotonin syndrome and seizure risk.",
-                "FDA prescribing information (tramadol)"),
-    Interaction("simvastatin", "amlodipine", "moderate", "Do not exceed simvastatin 20 mg daily with amlodipine.",
-                "FDA prescribing information (simvastatin)"),
+    Interaction(
+        "clopidogrel", "class:NSAID", "moderate", "Increased bleeding risk.", "FDA prescribing information (clopidogrel)"
+    ),
+    Interaction("warfarin", "ciprofloxacin", "major", "INR may rise; monitor closely.", "FDA prescribing information (warfarin)"),
+    Interaction(
+        "warfarin",
+        "sulfamethoxazole-trimethoprim",
+        "major",
+        "INR may rise; monitor closely.",
+        "FDA prescribing information (warfarin)",
+    ),
+    Interaction(
+        "clopidogrel",
+        "omeprazole",
+        "moderate",
+        "Reduced antiplatelet effect of clopidogrel.",
+        "FDA prescribing information (clopidogrel)",
+    ),
+    Interaction(
+        "lisinopril",
+        "spironolactone",
+        "major",
+        "Risk of high potassium (hyperkalemia).",
+        "FDA prescribing information (lisinopril)",
+    ),
+    Interaction(
+        "losartan", "spironolactone", "major", "Risk of high potassium (hyperkalemia).", "FDA prescribing information (losartan)"
+    ),
+    Interaction(
+        "lisinopril",
+        "losartan",
+        "major",
+        "Dual renin-angiotensin blockade: kidney injury, high potassium.",
+        "FDA prescribing information (lisinopril)",
+    ),
+    Interaction(
+        "class:SSRI", "tramadol", "major", "Serotonin syndrome and seizure risk.", "FDA prescribing information (tramadol)"
+    ),
+    Interaction(
+        "simvastatin",
+        "amlodipine",
+        "moderate",
+        "Do not exceed simvastatin 20 mg daily with amlodipine.",
+        "FDA prescribing information (simvastatin)",
+    ),
 )
 
 
@@ -184,10 +216,21 @@ def drug_aliases() -> dict[str, str]:
         out[d.name] = d.name
         for b in d.brands:
             out[b.lower()] = d.name
-    out.update({"hctz": "hydrochlorothiazide", "asa": "aspirin", "metoprolol": "metoprolol succinate",
-                "toprol": "metoprolol succinate", "amox-clav": "amoxicillin-clavulanate", "tmp-smx": "sulfamethoxazole-trimethoprim",
-                "smx-tmp": "sulfamethoxazole-trimethoprim", "advair diskus": "fluticasone-salmeterol", "lantus solostar": "insulin glargine",
-                "pen vk": "penicillin v", "penicillin vk": "penicillin v"})
+    out.update(
+        {
+            "hctz": "hydrochlorothiazide",
+            "asa": "aspirin",
+            "metoprolol": "metoprolol succinate",
+            "toprol": "metoprolol succinate",
+            "amox-clav": "amoxicillin-clavulanate",
+            "tmp-smx": "sulfamethoxazole-trimethoprim",
+            "smx-tmp": "sulfamethoxazole-trimethoprim",
+            "advair diskus": "fluticasone-salmeterol",
+            "lantus solostar": "insulin glargine",
+            "pen vk": "penicillin v",
+            "penicillin vk": "penicillin v",
+        }
+    )
     return out
 
 

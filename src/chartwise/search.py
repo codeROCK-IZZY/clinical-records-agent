@@ -19,9 +19,50 @@ import numpy as np
 from .store import Store
 
 ROOT = Path(__file__).resolve().parents[2]
-STOP = {"what", "is", "the", "a", "an", "of", "for", "to", "and", "or", "does", "did", "was", "were", "has", "have",
-        "on", "in", "at", "with", "her", "his", "their", "this", "that", "patient", "patients", "show", "tell", "me",
-        "please", "any", "about", "how", "when", "who", "why", "which", "do", "are", "be", "s"}
+STOP = {
+    "what",
+    "is",
+    "the",
+    "a",
+    "an",
+    "of",
+    "for",
+    "to",
+    "and",
+    "or",
+    "does",
+    "did",
+    "was",
+    "were",
+    "has",
+    "have",
+    "on",
+    "in",
+    "at",
+    "with",
+    "her",
+    "his",
+    "their",
+    "this",
+    "that",
+    "patient",
+    "patients",
+    "show",
+    "tell",
+    "me",
+    "please",
+    "any",
+    "about",
+    "how",
+    "when",
+    "who",
+    "why",
+    "which",
+    "do",
+    "are",
+    "be",
+    "s",
+}
 
 
 def models_dir() -> Path:
@@ -41,8 +82,15 @@ class Hit:
     doc_date: str | None = None
 
     def cite(self) -> dict[str, Any]:
-        return {"doc_id": self.doc_id, "kind": self.doc_kind, "date": self.doc_date, "page": self.page,
-                "quote": self.text.strip()[:400], "start": self.start, "end": self.end}
+        return {
+            "doc_id": self.doc_id,
+            "kind": self.doc_kind,
+            "date": self.doc_date,
+            "page": self.page,
+            "quote": self.text.strip()[:400],
+            "start": self.start,
+            "end": self.end,
+        }
 
 
 class _Onnx:
@@ -59,8 +107,10 @@ class _Onnx:
         self.inputs = {i.name for i in self.sess.get_inputs()}
 
     def run(self, enc: list[Any]) -> np.ndarray:
-        feed = {"input_ids": np.array([e.ids for e in enc], dtype=np.int64),
-                "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64)}
+        feed = {
+            "input_ids": np.array([e.ids for e in enc], dtype=np.int64),
+            "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64),
+        }
         if "token_type_ids" in self.inputs:
             feed["token_type_ids"] = np.array([e.type_ids for e in enc], dtype=np.int64)
         return self.sess.run(None, feed)[0]
@@ -85,7 +135,7 @@ def embed(texts: list[str], query: bool = False) -> np.ndarray | None:
     prefix = "Represent this sentence for searching relevant passages: " if query else ""
     out = []
     for i in range(0, len(texts), 32):
-        enc = m.tok.encode_batch([prefix + t for t in texts[i:i + 32]])
+        enc = m.tok.encode_batch([prefix + t for t in texts[i : i + 32]])
         cls = m.run(enc)[:, 0, :]  # bge uses the [CLS] vector
         out.append(cls / np.linalg.norm(cls, axis=1, keepdims=True))
     return np.vstack(out).astype(np.float32)
@@ -98,30 +148,43 @@ def _fts_query(q: str) -> str:
 
 def search(store: Store, patient_id: str, query: str, k: int = 5) -> tuple[list[Hit], str]:
     """Returns (hits, mode) where mode says which signals were used."""
-    rows = {r["id"]: dict(r) for r in store.db.execute(
-        "SELECT c.id, c.doc_id, c.page, c.start, c.\"end\", c.text, d.kind AS doc_kind, d.date AS doc_date FROM chunks c "
-        "JOIN documents d ON d.id = c.doc_id WHERE c.patient_id = ? AND d.status = 'ready'", (patient_id,))}
+    rows = {
+        r["id"]: dict(r)
+        for r in store.db.execute(
+            'SELECT c.id, c.doc_id, c.page, c.start, c."end", c.text, d.kind AS doc_kind, d.date AS doc_date FROM chunks c '
+            "JOIN documents d ON d.id = c.doc_id WHERE c.patient_id = ? AND d.status = 'ready'",
+            (patient_id,),
+        )
+    }
     if not rows:
         return [], "empty"
     ranks: list[list[int]] = []
     fq = _fts_query(query)
     if fq:
-        ids = [r[0] for r in store.db.execute(
-            "SELECT rowid FROM chunks_fts WHERE chunks_fts MATCH ? ORDER BY bm25(chunks_fts) LIMIT 200", (fq,))
-            if r[0] in rows]
+        ids = [
+            r[0]
+            for r in store.db.execute(
+                "SELECT rowid FROM chunks_fts WHERE chunks_fts MATCH ? ORDER BY bm25(chunks_fts) LIMIT 200", (fq,)
+            )
+            if r[0] in rows
+        ]
         ranks.append(ids[:30])
     mode = "keyword"
     qv = embed([query], query=True)
     if qv is not None:
         mode = "hybrid"
-        have = {r[0]: np.frombuffer(r[1], dtype=np.float32) for r in store.db.execute(
-            f"SELECT chunk_id, vec FROM vectors WHERE chunk_id IN ({','.join('?' * len(rows))})", list(rows))}
+        have = {
+            r[0]: np.frombuffer(r[1], dtype=np.float32)
+            for r in store.db.execute(
+                f"SELECT chunk_id, vec FROM vectors WHERE chunk_id IN ({','.join('?' * len(rows))})", list(rows)
+            )
+        }
         missing = [cid for cid in rows if cid not in have]
         if missing:
             vecs = embed([rows[c]["text"] for c in missing])
             assert vecs is not None
             with store.tx() as db:
-                for cid, v in zip(missing, vecs):
+                for cid, v in zip(missing, vecs, strict=False):
                     db.execute("INSERT OR REPLACE INTO vectors VALUES (?, ?)", (cid, v.tobytes()))
                     have[cid] = v
         ids_v = list(have)
@@ -137,10 +200,22 @@ def search(store: Store, patient_id: str, query: str, k: int = 5) -> tuple[list[
         mode += "+rerank"
         enc = rr.tok.encode_batch([(query, rows[c]["text"]) for c in cands])
         logits = rr.run(enc).reshape(len(cands), -1)[:, 0]
-        order = sorted(zip(cands, logits.tolist()), key=lambda x: -x[1])
+        order = sorted(zip(cands, logits.tolist(), strict=False), key=lambda x: -x[1])
         scored = [(c, float(s)) for c, s in order]
     else:
         scored = [(c, fused[c]) for c in cands]
-    hits = [Hit(c, rows[c]["doc_id"], rows[c]["page"], rows[c]["start"], rows[c]["end"], rows[c]["text"], s,
-                rows[c]["doc_kind"], rows[c]["doc_date"]) for c, s in scored[:k]]
+    hits = [
+        Hit(
+            c,
+            rows[c]["doc_id"],
+            rows[c]["page"],
+            rows[c]["start"],
+            rows[c]["end"],
+            rows[c]["text"],
+            s,
+            rows[c]["doc_kind"],
+            rows[c]["doc_date"],
+        )
+        for c, s in scored[:k]
+    ]
     return hits, mode

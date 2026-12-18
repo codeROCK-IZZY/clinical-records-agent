@@ -22,8 +22,14 @@ from chartwise.ingest import read_path  # noqa: E402
 def f1(tp: int, fp: int, fn: int) -> dict[str, float]:
     p = tp / (tp + fp) if tp + fp else 1.0
     r = tp / (tp + fn) if tp + fn else 1.0
-    return {"precision": round(p, 3), "recall": round(r, 3), "f1": round(2 * p * r / (p + r), 3) if p + r else 0.0,
-            "tp": tp, "fp": fp, "fn": fn}
+    return {
+        "precision": round(p, 3),
+        "recall": round(r, 3),
+        "f1": round(2 * p * r / (p + r), 3) if p + r else 0.0,
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+    }
 
 
 def cer(truth: str, got: str) -> float:
@@ -73,9 +79,12 @@ def run(split: str, verbose: bool = False) -> dict:
             simple["patient_mrn"].append(ex.patient.get("mrn") == p["mrn"])
             if ex.patient.get("mrn") != p["mrn"]:
                 errors.append(f"{did} mrn {ex.patient.get('mrn')} != {p['mrn']}")
-        letters = lambda x: re.sub(r"[^a-z]", "", (x or "").lower())  # noqa: E731
-        simple["patient_name_dob"].append(cer(letters(p["name"]), letters(ex.patient.get("name"))) * len(letters(p["name"])) <= 1 and ex.patient.get("dob") in (p["dob"], None)
-                                          and (ex.patient.get("dob") == p["dob"] or d["kind"] == "referral_letter"))
+        letters = lambda x: re.sub(r"[^a-z]", "", (x or "").lower())
+        simple["patient_name_dob"].append(
+            cer(letters(p["name"]), letters(ex.patient.get("name"))) * len(letters(p["name"])) <= 1
+            and ex.patient.get("dob") in (p["dob"], None)
+            and (ex.patient.get("dob") == p["dob"] or d["kind"] == "referral_letter")
+        )
         if not simple["patient_name_dob"][-1]:
             errors.append(f"{did} identity {ex.patient} != {p['name']} {p['dob']}")
         got_meds = [f.value for f in ex.of("medication")]
@@ -87,7 +96,10 @@ def run(split: str, verbose: bool = False) -> dict:
             else:
                 for lvl in ("drug", "strength", "full"):
                     score(med_keys(gold, lvl), med_keys(got_meds, lvl), acc[f"med_{lvl}"])
-                miss, extra = med_keys(gold, "full") - med_keys(got_meds, "full"), med_keys(got_meds, "full") - med_keys(gold, "full")
+                miss, extra = (
+                    med_keys(gold, "full") - med_keys(got_meds, "full"),
+                    med_keys(got_meds, "full") - med_keys(gold, "full"),
+                )
                 if miss or extra:
                     errors.append(f"{did} meds missing {list(miss)} extra {list(extra)}")
         if "allergies" in facts:
@@ -98,8 +110,13 @@ def run(split: str, verbose: bool = False) -> dict:
                 errors.append(f"{did} allergies {dict(got_a)} != {dict(gold_a)}")
             if not facts["allergies"]:
                 simple["no_known_allergies"].append(ex.no_known_allergies or d["kind"] == "fhir_bundle")
-        gold_c = (Counter(facts.get("conditions", [])) if "conditions" in facts else
-                  Counter([facts["admission_reason"]]) if "admission_reason" in facts else None)
+        gold_c = (
+            Counter(facts.get("conditions", []))
+            if "conditions" in facts
+            else Counter([facts["admission_reason"]])
+            if "admission_reason" in facts
+            else None
+        )
         if gold_c is not None:
             got_c = Counter(f.value["name"] for f in ex.of("condition"))
             if d["kind"] == "discharge_summary":
@@ -116,8 +133,11 @@ def run(split: str, verbose: bool = False) -> dict:
                 if f.value["name"] in flags:
                     simple["lab_flag"].append(f.value["flag"] == flags[f.value["name"]])
         if d["kind"] == "discharge_summary":
-            gold_e = Counter([("started", x) for x in facts["started"]] + [("stopped", x) for x in facts["stopped"]]
-                             + [("changed", x["drug"]) for x in facts["changed"]])
+            gold_e = Counter(
+                [("started", x) for x in facts["started"]]
+                + [("stopped", x) for x in facts["stopped"]]
+                + [("changed", x["drug"]) for x in facts["changed"]]
+            )
             got_e = Counter((f.value["event"], f.value["drug"]) for f in ex.of("med_event"))
             score(gold_e, got_e, acc["med_event"])
             if gold_e != got_e:
@@ -134,11 +154,14 @@ def run(split: str, verbose: bool = False) -> dict:
         if d["kind"] == "radiology_report":
             got_i = next((f.value["impression"] for f in ex.of("imaging")), None)
             simple["imaging"].append(got_i == facts["impression"])
-    report = {"split": split, "documents": len(labels["documents"]),
-              "f1": {k: f1(**v) for k, v in sorted(acc.items())},
-              "accuracy": {k: round(sum(v) / len(v), 3) for k, v in sorted(simple.items()) if v},
-              "ocr_cer": {k: round(sum(v) / len(v), 4) for k, v in sorted(cers.items())},
-              "ocr_lines": {k: len(v) for k, v in sorted(cers.items())}}
+    report = {
+        "split": split,
+        "documents": len(labels["documents"]),
+        "f1": {k: f1(**v) for k, v in sorted(acc.items())},
+        "accuracy": {k: round(sum(v) / len(v), 3) for k, v in sorted(simple.items()) if v},
+        "ocr_cer": {k: round(sum(v) / len(v), 4) for k, v in sorted(cers.items())},
+        "ocr_lines": {k: len(v) for k, v in sorted(cers.items())},
+    }
     if verbose:
         report["errors"] = errors
     return report
