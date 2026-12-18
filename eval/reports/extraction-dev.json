@@ -1,0 +1,80 @@
+{
+ "split": "dev",
+ "documents": 179,
+ "f1": {
+  "allergy": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 87,
+   "fp": 0,
+   "fn": 0
+  },
+  "condition": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 156,
+   "fp": 0,
+   "fn": 0
+  },
+  "lab": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 205,
+   "fp": 0,
+   "fn": 0
+  },
+  "med_drug": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 309,
+   "fp": 0,
+   "fn": 0
+  },
+  "med_event": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 30,
+   "fp": 0,
+   "fn": 0
+  },
+  "med_full": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 225,
+   "fp": 0,
+   "fn": 0
+  },
+  "med_strength": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 309,
+   "fp": 0,
+   "fn": 0
+  }
+ },
+ "accuracy": {
+  "date": 1.0,
+  "imaging": 1.0,
+  "kind": 1.0,
+  "lab_flag": 1.0,
+  "no_known_allergies": 1.0,
+  "patient_mrn": 1.0,
+  "patient_name_dob": 1.0,
+  "prescriber": 1.0
+ },
+ "ocr_cer": {
+  "handwritten": 0.012,
+  "printed": 0.0
+ },
+ "ocr_lines": {
+  "handwritten": 20,
+  "printed": 26
+ }
+}
