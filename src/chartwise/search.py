@@ -98,7 +98,7 @@ class _Onnx:
         import onnxruntime as ort
         from tokenizers import Tokenizer
 
-        self.tok = Tokenizer.from_file(str(folder / "tokenizer.json"))
+        self.tok: Any = Tokenizer.from_file(str(folder / "tokenizer.json"))  # stubs differ between tokenizers releases
         self.tok.enable_truncation(max_length=max_len)
         self.tok.enable_padding()
         opts = ort.SessionOptions()

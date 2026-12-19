@@ -21,13 +21,14 @@ FREE_CHAIN = "nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-31b-it:free,
 def chat_model() -> tuple[Any, str] | None:
     """Returns (runnable, label) or None. label names the model(s), never the key."""
     from langchain_openai import ChatOpenAI
+    from pydantic import SecretStr
 
     base = os.environ.get("CHARTWISE_LLM_BASE_URL")
     if base:
         model = os.environ.get("CHARTWISE_LLM_MODEL", "llama3.1")
         return ChatOpenAI(
             base_url=base,
-            api_key=os.environ.get("CHARTWISE_LLM_API_KEY", "local"),
+            api_key=SecretStr(os.environ.get("CHARTWISE_LLM_API_KEY", "local")),
             model=model,
             temperature=0,
             timeout=60,
@@ -43,7 +44,7 @@ def chat_model() -> tuple[Any, str] | None:
     models = [
         ChatOpenAI(
             base_url="https://openrouter.ai/api/v1",
-            api_key=key,
+            api_key=SecretStr(key),
             model=m,
             temperature=0,
             timeout=45,
