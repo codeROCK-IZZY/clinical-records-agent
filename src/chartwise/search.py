@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 
@@ -98,21 +98,29 @@ class _Onnx:
         import onnxruntime as ort
         from tokenizers import Tokenizer
 
-        self.tok: Any = Tokenizer.from_file(str(folder / "tokenizer.json"))  # stubs differ between tokenizers releases
-        self.tok.enable_truncation(max_length=max_len)
-        self.tok.enable_padding()
+        self.max_len = max_len
+        # tokenizers 0.x pads and truncates for us; 1.x dropped enable_truncation/enable_padding, so run() does it
+        self.tok = cast(Any, Tokenizer.from_file(str(folder / "tokenizer.json")))
+        if hasattr(self.tok, "enable_truncation"):
+            self.tok.enable_truncation(max_length=max_len)
+            self.tok.enable_padding()
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = max(1, (os.cpu_count() or 2) // 2)
         self.sess = ort.InferenceSession(str(folder / model_file), opts, providers=["CPUExecutionProvider"])
         self.inputs = {i.name for i in self.sess.get_inputs()}
 
     def run(self, enc: list[Any]) -> np.ndarray:
-        feed = {
-            "input_ids": np.array([e.ids for e in enc], dtype=np.int64),
-            "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64),
-        }
+        ids = [list(e.ids)[: self.max_len] for e in enc]
+        mask = [list(e.attention_mask)[: self.max_len] for e in enc]
+        types = [list(e.type_ids)[: self.max_len] for e in enc]
+        width = max(len(x) for x in ids)
+
+        def pad(rows: list[list[int]]) -> np.ndarray:
+            return np.array([r + [0] * (width - len(r)) for r in rows], dtype=np.int64)
+
+        feed = {"input_ids": pad(ids), "attention_mask": pad(mask)}
         if "token_type_ids" in self.inputs:
-            feed["token_type_ids"] = np.array([e.type_ids for e in enc], dtype=np.int64)
+            feed["token_type_ids"] = pad(types)
         return self.sess.run(None, feed)[0]
 
 
