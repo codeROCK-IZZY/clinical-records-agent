@@ -58,3 +58,14 @@ def test_audit_chain_detects_tampering(store):
     with store.tx() as db:
         db.execute("UPDATE audit SET detail = ? WHERE id = ?", (row["detail"], row["id"]))
     assert verify_audit(store)[0]
+
+
+def test_signed_sessions(monkeypatch):
+    from chartwise.security import sign_session, verify_session
+
+    t = sign_session("dr.raman", 2_000_000_000)
+    assert verify_session(t, 1_900_000_000) == "dr.raman"
+    assert verify_session(t, 2_100_000_000) is None  # expired
+    assert verify_session(t.replace("dr.raman", "admin"), 1_900_000_000) is None  # tampered user
+    assert verify_session(t[:-1] + ("0" if t[-1] != "0" else "1"), 1_900_000_000) is None  # tampered signature
+    assert verify_session("garbage", 1) is None

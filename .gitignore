@@ -10,3 +10,4 @@ frontend/dist/
 .env
 *.sqlite
 *.db
+build/

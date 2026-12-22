@@ -44,6 +44,27 @@ def token_hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+def sign_session(user_id: str, expires: int) -> str:
+    """A self-contained session token (user, expiry, HMAC), for servers without shared session storage."""
+    body = f"{user_id}.{expires}"
+    sig = hmac.new(_secret(), body.encode(), hashlib.sha256).hexdigest()
+    return f"v1.{body}.{sig}"
+
+
+def verify_session(token: str, now_epoch: int) -> str | None:
+    """The user id of a valid, unexpired signed session token, else None."""
+    if not token.startswith("v1."):
+        return None
+    parts = token[3:].rsplit(".", 2)  # user ids may contain dots ("dr.raman"): split from the right
+    if len(parts) != 3 or not parts[1].isdigit():
+        return None
+    user_id, expires, sig = parts
+    good = hmac.new(_secret(), f"{user_id}.{expires}".encode(), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(good, sig) or int(expires) < now_epoch:
+        return None
+    return user_id
+
+
 # ----------------------------------------------------------------------------------------------- encryption at rest
 def _secret() -> bytes:
     env = os.environ.get("CHARTWISE_SECRET")

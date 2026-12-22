@@ -12,11 +12,12 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, cast
-
-import numpy as np
+from typing import TYPE_CHECKING, Any, cast
 
 from .store import Store
+
+if TYPE_CHECKING:
+    import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 STOP = {
@@ -110,6 +111,8 @@ class _Onnx:
         self.inputs = {i.name for i in self.sess.get_inputs()}
 
     def run(self, enc: list[Any]) -> np.ndarray:
+        import numpy as np
+
         ids = [list(e.ids)[: self.max_len] for e in enc]
         mask = [list(e.attention_mask)[: self.max_len] for e in enc]
         types = [list(e.type_ids)[: self.max_len] for e in enc]
@@ -137,6 +140,8 @@ def reranker() -> _Onnx | None:
 
 
 def embed(texts: list[str], query: bool = False) -> np.ndarray | None:
+    import numpy as np
+
     m = embedder()
     if m is None or not texts:
         return None
@@ -180,6 +185,8 @@ def search(store: Store, patient_id: str, query: str, k: int = 5) -> tuple[list[
     mode = "keyword"
     qv = embed([query], query=True)
     if qv is not None:
+        import numpy as np
+
         mode = "hybrid"
         have = {
             r[0]: np.frombuffer(r[1], dtype=np.float32)

@@ -74,9 +74,7 @@ def main() -> None:
         (stage / "README.md").write_text(CARD, encoding="utf-8")
         api = HfApi(token=token)
         api.create_repo(repo, repo_type="space", space_sdk="docker", private=False, exist_ok=True)
-        api.upload_folder(
-            folder_path=str(stage), repo_id=repo, repo_type="space", commit_message="Deploy Chartwise demo"
-        )
+        api.upload_folder(folder_path=str(stage), repo_id=repo, repo_type="space", commit_message="Deploy Chartwise demo")
     print(f"uploaded: https://huggingface.co/spaces/{repo}")
 
 

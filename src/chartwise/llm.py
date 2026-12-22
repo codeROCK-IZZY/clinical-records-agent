@@ -20,10 +20,13 @@ FREE_CHAIN = "nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-31b-it:free,
 
 def chat_model() -> tuple[Any, str] | None:
     """Returns (runnable, label) or None. label names the model(s), never the key."""
+    base = os.environ.get("CHARTWISE_LLM_BASE_URL")
+    key = os.environ.get("OPENROUTER_API_KEY", "")
+    if not base and not key.startswith("sk-or-"):
+        return None  # offline: don't even import the model library (keeps serverless packages small)
     from langchain_openai import ChatOpenAI
     from pydantic import SecretStr
 
-    base = os.environ.get("CHARTWISE_LLM_BASE_URL")
     if base:
         model = os.environ.get("CHARTWISE_LLM_MODEL", "llama3.1")
         return ChatOpenAI(
@@ -34,9 +37,6 @@ def chat_model() -> tuple[Any, str] | None:
             timeout=60,
             max_retries=1,
         ), f"local:{model}"
-    key = os.environ.get("OPENROUTER_API_KEY", "")
-    if not key.startswith("sk-or-"):
-        return None
     names = [m.strip() for m in os.environ.get("CHARTWISE_FREE_MODELS", FREE_CHAIN).split(",") if m.strip()]
     names = [m for m in names if m.endswith(":free")]  # never a paid model by accident
     if not names:

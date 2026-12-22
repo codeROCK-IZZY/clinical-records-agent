@@ -32,9 +32,11 @@ from .security import (
     can,
     new_token,
     readable_patients,
+    sign_session,
     token_hash,
     verify_audit,
     verify_password,
+    verify_session,
 )
 from .store import Store, now
 
@@ -46,6 +48,9 @@ DEMO = os.environ.get("CHARTWISE_DEMO") == "1"
 # Allow the app to be shown inside another site's page (the Hugging Face Space page embeds it in an iframe).
 EMBED_IN = os.environ.get("CHARTWISE_EMBED_IN", "").split()
 FRAME_ANCESTORS = " ".join(EMBED_IN) or "'none'"
+# Serverless (e.g. AWS Lambda): instances don't share a database, so sessions are signed cookies instead of rows.
+STATELESS = os.environ.get("CHARTWISE_STATELESS") == "1"
+FILES = Path(os.environ.get("CHARTWISE_FILES", ROOT / "var" / "files"))  # stored originals, for "open original"
 
 
 class Login(BaseModel):
@@ -121,7 +126,11 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
         token = request.cookies.get(COOKIE)
         auth = request.headers.get("authorization", "")
         row = None
-        if token:
+        if token and token.startswith("v1."):
+            uid = verify_session(token, int(time.time()))
+            if uid:
+                row = store.db.execute("SELECT * FROM users WHERE id = ? AND active = 1", (uid,)).fetchone()
+        elif token:
             row = store.db.execute(
                 "SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ? AND "
                 "s.expires_at > ? AND u.active = 1",
@@ -150,10 +159,13 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
         if not verify_password(body.password, row["password"] if row else None):
             audit(store, None, "login_failed", None, {"username": body.username[:80]})
             raise HTTPException(401, "That username and password don't match.")
-        token = new_token("cws")
-        expires = (datetime.now(UTC) + timedelta(hours=SESSION_HOURS)).isoformat(timespec="seconds")
-        with store.tx() as db:
-            db.execute("INSERT INTO sessions VALUES (?,?,?,?)", (token_hash(token), row["id"], now(), expires))
+        if STATELESS:
+            token = sign_session(row["id"], int(time.time()) + SESSION_HOURS * 3600)
+        else:
+            token = new_token("cws")
+            expires = (datetime.now(UTC) + timedelta(hours=SESSION_HOURS)).isoformat(timespec="seconds")
+            with store.tx() as db:
+                db.execute("INSERT INTO sessions VALUES (?,?,?,?)", (token_hash(token), row["id"], now(), expires))
         response.set_cookie(
             COOKIE,
             token,
@@ -316,7 +328,7 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
         if not d or not d["patient_id"]:
             raise HTTPException(404, "Not found.")
         need(user, "read", d["patient_id"])
-        path = ROOT / "var" / "files" / d["sha256"]
+        path = FILES / d["sha256"]
         if not path.exists():
             raise HTTPException(404, "The original file isn't stored on this server.")
         audit(store, user, "download_document", d["patient_id"], {"doc_id": doc_id})
@@ -335,7 +347,7 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
             result = store.add_document(data, (file.filename or "upload")[:120], user.id, patient_id=patient_id)
         except UnsupportedDocument as e:
             raise HTTPException(422, str(e)) from None
-        files = ROOT / "var" / "files"
+        files = FILES
         files.mkdir(parents=True, exist_ok=True)
         sha = store.document(result["id"])["sha256"]  # type: ignore[index]
         (files / sha).write_bytes(data)
@@ -386,8 +398,11 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
         chat_id = body.chat_id
         if chat_id:
             row = store.db.execute("SELECT * FROM chats WHERE id = ? AND user_id = ?", (chat_id, user.id)).fetchone()
-            if not row:
+            if not row and STATELESS:
+                chat_id = None  # this server instance is new: carry on as a fresh chat instead of failing
+            elif not row:
                 raise HTTPException(404, "Not found.")
+        if chat_id:
             last = store.db.execute(
                 "SELECT meta FROM messages WHERE chat_id = ? AND role = 'assistant' ORDER BY id DESC LIMIT 1", (chat_id,)
             ).fetchone()

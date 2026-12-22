@@ -5,6 +5,10 @@ referral letters, progress notes, radiology reports and FHIR health-record files
 patient. **Nora**, its assistant, answers questions about that record in plain language. Every answer cites the page and
 passage it came from, and when the record doesn't say, she says so instead of guessing.
 
+**Live demo:** https://lfxm3r6vbxfivwwcuhgsto64l40fqjti.lambda-url.us-east-1.on.aws/. Pick a demo account, open
+**Jacob Mensah**, and ask Nora "Do the medication lists agree?". The first request after a quiet spell takes a few
+seconds while AWS starts the app.
+
 ![Nora answering a dose question with citations, next to a patient record that flags an out-of-date pharmacy list](docs/images/nora.png)
 
 > **Synthetic data only.** Every patient, clinician, number and document in this repository is invented
@@ -144,6 +148,27 @@ claude mcp add --transport http chartwise http://127.0.0.1:8300/mcp --header "Au
 It provides five tools: `list_patients`, `patient_summary`, `medication_list`, `safety_check` and `ask_nora`. Tokens are
 read-only, expire within 90 days, can be revoked, and every use is audited. `scripts/mcp_smoke.py` checks the server
 end to end.
+
+## Free hosting on AWS Lambda
+
+The live demo runs on AWS Lambda's always-free tier (1 million requests and 400,000 GB-seconds a month) behind a
+function URL, with no server running between requests:
+
+```bash
+bash scripts/build_lambda.sh                 # 27 MB zip: app, pre-built demo database, originals, Linux wheels
+UPLOAD_VIA_S3=1 ALERT_TOPIC=<sns-topic-arn> bash scripts/deploy_lambda.sh
+```
+
+- **Small package.** The demo needs no OCR or ONNX at runtime (the database is built ahead of time), and search runs
+  keyword-only, so numpy is left out. Answer accuracy is the same in that mode.
+- **Stateless sessions.** Lambda instances don't share a database, so a session is a signed, expiring cookie
+  (HMAC-SHA256), not a row. Each instance copies the read-only demo database to `/tmp`.
+- **Demo mode.** Uploads and MCP tokens are off, because every visitor shares the demo accounts.
+- **Cost guards:**
+  - 7-day log retention;
+  - an alarm e-mails when a day's requests pass 20,000;
+  - the account's concurrency limit caps how far traffic can scale;
+  - the optional S3 upload bucket is deleted straight after the deploy.
 
 ## Evaluation method
 

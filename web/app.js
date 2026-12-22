@@ -319,7 +319,7 @@ async function send(text) {
   drawThread();
   document.querySelector(".nora .avatar")?.classList.add("thinking");
   try {
-    const r = await api("/api/chat", { json: { message: text, chat_id: S.chat.id, patient_id: S.chat.id ? null : S.pid } });
+    const r = await api("/api/chat", { json: { message: text, chat_id: S.chat.id, patient_id: S.pid } });
     S.chat.id = r.chat_id;
     S.chat.items.pop();
     S.chat.items.push({ role: "nora", text: r.answer, citations: r.citations, mode: r.mode, verified: r.verified, action: r.action });

@@ -52,6 +52,12 @@ Read these before drawing conclusions from the numbers in the README.
   meaning: a model could, in principle, reverse a sentence's sense ("was stopped" → "was started") while keeping the
   same facts. The composer's wording is kept on any doubt, but that kind of check would need an entailment model.
 
+## The live demo
+
+- **Lighter than the local app.** It runs offline (no language model), with keyword search and uploads off.
+- **Per-instance changes.** Each Lambda instance starts from the same demo database, so flags, emergency-access grants,
+  chats and audit entries made in the demo last only as long as that instance (minutes to hours), then reset.
+
 ## Engineering
 
 - **Single-node design.** SQLite with per-thread connections, and in-memory rate limits that reset on restart. Fine
