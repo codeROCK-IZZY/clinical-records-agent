@@ -41,6 +41,11 @@ from .store import Store, now
 ROOT = Path(__file__).resolve().parents[2]
 SESSION_HOURS = 8
 COOKIE = "cw_session"
+# Public demo (e.g. a Hugging Face Space): no uploads or MCP tokens, because every visitor shares the demo accounts.
+DEMO = os.environ.get("CHARTWISE_DEMO") == "1"
+# Allow the app to be shown inside another site's page (the Hugging Face Space page embeds it in an iframe).
+EMBED_IN = os.environ.get("CHARTWISE_EMBED_IN", "").split()
+FRAME_ANCESTORS = " ".join(EMBED_IN) or "'none'"
 
 
 class Login(BaseModel):
@@ -98,12 +103,14 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
         resp: Response = await call_next(request)
         resp.headers["Content-Security-Policy"] = (
             "default-src 'self'; img-src 'self' data: blob:; style-src 'self' "
-            "'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; "
+            "'unsafe-inline'; script-src 'self'; "
+            f"frame-ancestors {FRAME_ANCESTORS}; "
             "base-uri 'none'; form-action 'self'"
         )
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["Referrer-Policy"] = "no-referrer"
-        resp.headers["X-Frame-Options"] = "DENY"
+        if not EMBED_IN:
+            resp.headers["X-Frame-Options"] = "DENY"
         resp.headers["Permissions-Policy"] = "camera=(), microphone=(self), geolocation=()"
         if request.url.path.startswith("/api/"):
             resp.headers["Cache-Control"] = "no-store"
@@ -151,8 +158,10 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
             COOKIE,
             token,
             httponly=True,
-            samesite="strict",
-            secure=os.environ.get("CHARTWISE_HTTPS") == "1",
+            # inside another site's iframe the cookie is cross-site, which needs SameSite=None (and HTTPS);
+            # forged requests are still stopped by the X-Chartwise header check
+            samesite="none" if EMBED_IN else "strict",
+            secure=bool(EMBED_IN) or os.environ.get("CHARTWISE_HTTPS") == "1",
             max_age=SESSION_HOURS * 3600,
             path="/",
         )
@@ -177,6 +186,7 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
             "role": user.role,
             "patient_id": user.patient_id,
             "assistant": {"name": "Nora", "mode": nora.model[1] if nora.model else "offline"},
+            "demo": DEMO,
         }
 
     # ------------------------------------------------------------------------------------------------ patients
@@ -317,6 +327,8 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
     async def upload(
         file: UploadFile = File(...), patient_id: str | None = Form(default=None), user: User = Depends(current_user)
     ) -> dict[str, Any]:
+        if DEMO:
+            raise HTTPException(403, "Uploads are turned off in the public demo. Run Chartwise locally to add documents.")
         need(user, "upload", patient_id) if patient_id else need(user, "upload")
         data = await file.read(25 * 1024 * 1024 + 1)
         try:
@@ -457,6 +469,8 @@ def create_app(store: Store, model: Any = "auto", static_dir: Path | None = None
 
     @app.post("/api/tokens")
     def create_token(body: TokenReq, user: User = Depends(current_user)) -> dict[str, Any]:
+        if DEMO:
+            raise HTTPException(403, "AI assistant tokens are turned off in the public demo. Run Chartwise locally.")
         if user.role not in ("clinician", "nurse"):
             raise HTTPException(403, "Only clinicians and nurses can connect AI assistants.")
         if (

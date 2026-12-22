@@ -105,7 +105,7 @@ function renderShell() {
     h("div", { class: "side-foot" },
       S.me.role === "clinician" ? h("button", { class: "btn quiet", onclick: breakGlassDialog }, "Emergency access…") : null,
       ["clinician", "nurse"].includes(S.me.role) ? h("button", { class: "btn quiet", onclick: reviewsDialog }, "Review queue") : null,
-      ["clinician", "nurse"].includes(S.me.role) ? h("button", { class: "btn quiet", onclick: tokensDialog }, "AI assistants (MCP)") : null,
+      ["clinician", "nurse"].includes(S.me.role) && !S.me.demo ? h("button", { class: "btn quiet", onclick: tokensDialog }, "AI assistants (MCP)") : null,
       h("button", { class: "btn quiet", onclick: async () => { await api("/api/auth/logout", { method: "POST" }); S.me = null; S.chat = { id: null, items: [] }; renderLogin(); } }, "Sign out")));
   fillList(list, "");
   const main = h("main", { id: "main", tabindex: "-1" }, S.patients.length ? h("div", { class: "empty" }, "Loading…") :
@@ -151,7 +151,7 @@ function renderRecord() {
         h("span", {}, h("b", {}, "Born"), `${fmtDate(p.dob)} (${age(p.dob)})`), h("span", {}, h("b", {}, "Sex"), p.sex || "unknown"),
         h("span", {}, h("b", {}, "MRN"), p.mrn || "none"))),
       h("div", { class: "actions" },
-        ["clinician", "nurse"].includes(S.me.role) ? h("button", { class: "btn", onclick: uploadDialog }, "Add document") : null,
+        ["clinician", "nurse"].includes(S.me.role) && !S.me.demo ? h("button", { class: "btn", onclick: uploadDialog }, "Add document") : null,
         S.me.role === "clinician" ? h("a", { class: "btn", href: `/api/patients/${encodeURIComponent(p.id)}/fhir`, download: `${p.id}-fhir.json` }, "Export FHIR") : null)),
     access === "break_glass" ? h("div", { class: "glass-banner", role: "note" }, "Emergency access: this record isn't assigned to you. Every view is recorded in the audit log with your reason.") : null,
     tabBar, body));

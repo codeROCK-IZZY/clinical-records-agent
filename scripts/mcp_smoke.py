@@ -18,7 +18,8 @@ async def main():
         try:
             async with (
                 create_mcp_http_client(headers={"Authorization": f"Bearer {token}"}) as http,
-                streamable_http_client(f"{BASE}/mcp", http_client=http) as streams,ClientSession(streams[0], streams[1]) as s
+                streamable_http_client(f"{BASE}/mcp", http_client=http) as streams,
+                ClientSession(streams[0], streams[1]) as s,
             ):
                 await s.initialize()
                 tools = [t.name for t in (await s.list_tools()).tools]

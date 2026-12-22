@@ -13,10 +13,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {
-    "bge-small-en-v1.5": ("Qdrant/bge-small-en-v1.5-onnx-Q", ["model_optimized.onnx", "tokenizer.json", "config.json",
-                                                              "special_tokens_map.json", "tokenizer_config.json"]),
-    "ms-marco-MiniLM-L-6-v2": ("Xenova/ms-marco-MiniLM-L-6-v2", ["onnx/model.onnx", "tokenizer.json", "config.json",
-                                                                 "special_tokens_map.json", "tokenizer_config.json"]),
+    "bge-small-en-v1.5": (
+        "Qdrant/bge-small-en-v1.5-onnx-Q",
+        ["model_optimized.onnx", "tokenizer.json", "config.json", "special_tokens_map.json", "tokenizer_config.json"],
+    ),
+    "ms-marco-MiniLM-L-6-v2": (
+        "Xenova/ms-marco-MiniLM-L-6-v2",
+        ["onnx/model.onnx", "tokenizer.json", "config.json", "special_tokens_map.json", "tokenizer_config.json"],
+    ),
 }
 
 

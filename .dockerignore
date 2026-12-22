@@ -1,0 +1,11 @@
+.venv
+var
+.git
+.github
+**/__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+data/corpus/test
+data/corpus/fresh
+eval/reports
